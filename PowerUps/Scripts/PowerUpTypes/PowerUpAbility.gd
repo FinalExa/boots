@@ -7,6 +7,7 @@ extends PowerUp
 @export var secondAbilitySlot: bool
 
 func ActivateAbilityPowerUp(index: int):
+	self.global_position = powerUpManager.global_position
 	if (index == 1): LaunchSpawners(abilitySpawners1)
 	else:
 		if (index == 2): LaunchSpawners(abilitySpawners2)
