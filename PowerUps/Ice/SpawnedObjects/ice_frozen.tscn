@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvj10p5mrmost"]
+
+[ext_resource type="Script" path="res://PowerUps/Ice/SpawnedObjects/Scripts/IceFrozen.gd" id="1_cx0ea"]
+
+[node name="IceFrozen" type="Node2D"]
+script = ExtResource("1_cx0ea")
+effectName = "IceFrozen"
