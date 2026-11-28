@@ -18,6 +18,7 @@ signal repelled
 @export var attachedObjects: Node2D
 @export var allEnemyAttacks: Array[ExecuteAttack]
 
+var directDamageEffects: Array[EffectOverTime]
 var currentEffectsOverTime: Array[EffectOverTime]
 var playerRef: PlayerCharacter
 var damageImmunityTimer: float
@@ -35,6 +36,8 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func ReceiveDamage(damage: float, repelDistance: float, repelDirection: Vector2, repelTime: float, damageSource: Node):
+	for i in directDamageEffects.size():
+		damage = directDamageEffects[i].ConditionalEffect(damage)
 	emit_signal("damaged", damage, damageSource)
 	ForceStopAttacks()
 	if (repelTime > 0):
@@ -90,10 +93,10 @@ func AddEffectOverTime(effect: EffectOverTime):
 	currentEffectsOverTime.push_back(effect)
 	call_deferred("PlaceEffect", effect)
 	effect.Initialize(self)
-	if (effect.frequencyType == EffectOverTime.Frequency.CONDITIONAL):
-		if (effect.conditionalType == EffectOverTime.ConditionalType.HEALTH):
-			enemyHealth.RegisterExtraDamageEffect(effect)
-			return
+	if (effect.conditionalType == EffectOverTime.ConditionalType.HEALTH):
+		enemyHealth.RegisterExtraDamageEffect(effect)
+	if (effect.conditionalType == EffectOverTime.ConditionalType.DIRECT):
+		directDamageEffects.push_back(effect)
 
 func PlaceEffect(effect: EffectOverTime):
 	add_child(effect)
@@ -104,6 +107,7 @@ func UnsetEffectOverTime(effect: EffectOverTime):
 		currentEffectsOverTime.erase(effect)
 		enemyHealth.UnregisterExtraDamageEffect(effect)
 		effect.call_deferred("DeleteSelf")
+		if (directDamageEffects.has(effect)): directDamageEffects.erase(effect)
 
 func UnsetEffectsOverTime():
 	if (currentEffectsOverTime.size() > 0):

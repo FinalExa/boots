@@ -52,7 +52,7 @@ func SetLocationTarget(locTarget: Vector2):
 	Repath()
 
 func Navigation(delta):
-	if (repathTimer>0):
+	if (repathTimer > 0):
 		repathTimer -= delta
 	else:
 		Repath()

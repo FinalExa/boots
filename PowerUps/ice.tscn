@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://civ0yujr7sxw3"]
+[gd_scene load_steps=13 format=3 uid="uid://civ0yujr7sxw3"]
 
 [ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpContainer.gd" id="1_m3uem"]
 [ext_resource type="PackedScene" uid="uid://o2yinv1e7ipa" path="res://PowerUps/Ice/contact_ice.tscn" id="2_khm3b"]
+[ext_resource type="PackedScene" uid="uid://fusk2rgjnhn5" path="res://PowerUps/Ice/contact_ice_tier2.tscn" id="3_8rv40"]
 [ext_resource type="PackedScene" uid="uid://bl0rbguws1rga" path="res://PowerUps/Ice/speed_charge_ice.tscn" id="3_ofe6h"]
 [ext_resource type="PackedScene" uid="uid://ce7o0n7pkdgxd" path="res://PowerUps/Ice/aura_ice.tscn" id="4_oaul2"]
 [ext_resource type="PackedScene" uid="uid://db2io0dnd5xwu" path="res://PowerUps/Ice/shoot_ice.tscn" id="5_d5c53"]
@@ -12,13 +13,18 @@
 [ext_resource type="PackedScene" uid="uid://cvvh0rw0wiaag" path="res://PowerUps/Ice/timer_passive_ice.tscn" id="9_04w4h"]
 [ext_resource type="PackedScene" uid="uid://c5je7ea5e58y6" path="res://PowerUps/Ice/ability2_ice.tscn" id="11_1nhxt"]
 
-[node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "forceAtStart")]
+[node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
 script = ExtResource("1_m3uem")
 powerUpFaction = 2
-powerUps = [NodePath("ContactIce"), NodePath("SpeedChargeIce"), NodePath("AuraIce"), NodePath("ShootIce"), NodePath("Ability1Ice"), NodePath("Ability2Ice"), NodePath("TrailIce"), NodePath("DamagePassiveIce"), NodePath("AreaPassiveIce"), NodePath("TimerPassiveIce")]
-forceAtStart = [NodePath("Ability1Ice"), NodePath("Ability2Ice")]
+powerUps = [NodePath("ContactIce"), NodePath("ContactIceTier2"), NodePath("SpeedChargeIce"), NodePath("AuraIce"), NodePath("ShootIce"), NodePath("Ability1Ice"), NodePath("Ability2Ice"), NodePath("TrailIce"), NodePath("DamagePassiveIce"), NodePath("AreaPassiveIce"), NodePath("TimerPassiveIce")]
+bannedPowerUps = [NodePath("ContactIceTier2")]
+forceAtStart = [NodePath("ContactIceTier2")]
 
-[node name="ContactIce" parent="." instance=ExtResource("2_khm3b")]
+[node name="ContactIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("2_khm3b")]
+nextPowerUp = NodePath("../ContactIceTier2")
+
+[node name="ContactIceTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("3_8rv40")]
+previousPowerUp = NodePath("../ContactIce")
 
 [node name="SpeedChargeIce" parent="." instance=ExtResource("3_ofe6h")]
 

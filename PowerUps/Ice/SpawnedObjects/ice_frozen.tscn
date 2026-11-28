@@ -6,6 +6,7 @@
 [node name="IceFrozen" type="Node2D"]
 script = ExtResource("1_cx0ea")
 effectName = "IceFrozen"
+conditionalType = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_vvfvg")

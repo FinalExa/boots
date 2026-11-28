@@ -1,7 +1,7 @@
 class_name IceFrozen
 extends EffectOverTime
 
-func ExecuteEffect(delta):
+func ExecuteEffect(_delta):
 	SetStunned()
 
 func SetStunned():
@@ -9,3 +9,7 @@ func SetStunned():
 
 func OnEffectEnd():
 	ref.enemyStunned.RemoveStunned()
+
+func ConditionalEffect(value):
+	End()
+	return value + damage

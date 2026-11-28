@@ -28,7 +28,8 @@ enum Frequency
 enum ConditionalType
 {
 	NONE,
-	HEALTH
+	HEALTH,
+	DIRECT
 }
 
 func _process(delta):
@@ -68,6 +69,10 @@ func EffectOverTimeTimer(delta):
 			else:
 				OnEffectEnd()
 		ref.UnsetEffectOverTime(self)
+
+func End():
+	timer = 0
+	OnEffectEnd()
 
 func ExtraTimers(_delta):
 	pass
