@@ -1,11 +1,12 @@
 class_name EnemyRepelled
-extends Node
+extends Area2D
 
 @export var enemyController: EnemyController
 @export var repelledDivider: float = 1
 var repelledActive: bool
 var repelledTimer: float
 var repelledSpeed: float
+var propagated: bool
 var currentRepelledDistance: float
 var currentRepelledDuration: float
 var repelledDirection: Vector2
@@ -23,8 +24,10 @@ func SetRepelled(repelDistance: float, repelDirection: Vector2, repelTime: float
 	repelledActive = true
 
 func PropagateRepel(enemyToPropagate: EnemyController):
-	enemyToPropagate.DealTrueDamage(0, currentRepelledDistance, repelledDirection, currentRepelledDuration, enemyController)
-	enemyController.enemyRepelled.repelledTimer = repelledTimer
+	if (!enemyToPropagate.enemyRepelled.propagated):
+		enemyToPropagate.DealTrueDamage(0, currentRepelledDistance, repelledDirection, currentRepelledDuration, enemyController)
+		enemyToPropagate.enemyRepelled.repelledTimer = repelledTimer
+		enemyToPropagate.enemyRepelled.propagated = true
 
 func RepelledTimer(delta):
 	if (repelledActive):
@@ -35,3 +38,8 @@ func RepelledTimer(delta):
 			enemyController.velocity = Vector2.ZERO
 			enemyController.enemyMovement.UnlockMovement()
 			repelledActive = false
+			propagated = false
+
+func BodyInRepelArea(body):
+	if (body is EnemyController):
+		PropagateRepel(body)

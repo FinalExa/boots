@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://7ocoxcgcjqje"]
+[gd_scene load_steps=28 format=3 uid="uid://7ocoxcgcjqje"]
 
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyController.gd" id="1_tjy26"]
 [ext_resource type="Texture2D" uid="uid://bm53r2euci5jy" path="res://Enemies/Sprites/samuraiEnemy.png" id="3_413h5"]
@@ -23,7 +23,7 @@
 [ext_resource type="Script" path="res://Enemies/Scripts/BehaviorTree/TaskChasePlayer.gd" id="20_3jlfx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2vjwt"]
-radius = 64.0
+radius = 40.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ypn20"]
 atlas = ExtResource("3_413h5")
@@ -52,6 +52,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_go0f0"]
+radius = 48.6621
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5l0v"]
 radius = 1088.12
 
@@ -74,6 +77,7 @@ allEnemyAttacks = [NodePath("EnemyRotator/SamuraiAttack")]
 [node name="Sounds" type="Node" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 24)
 shape = SubResource("CircleShape2D_2vjwt")
 
 [node name="EnemySprite" type="AnimatedSprite2D" parent="."]
@@ -104,9 +108,13 @@ repathTimerDuration = 0.25
 script = ExtResource("6_cf5no")
 enemyController = NodePath("..")
 
-[node name="EnemyRepelled" type="Node" parent="." node_paths=PackedStringArray("enemyController")]
+[node name="EnemyRepelled" type="Area2D" parent="." node_paths=PackedStringArray("enemyController")]
+position = Vector2(0, 24)
 script = ExtResource("8_s52kn")
 enemyController = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyRepelled"]
+shape = SubResource("CircleShape2D_go0f0")
 
 [node name="EnemyShielded" type="Node" parent="." node_paths=PackedStringArray("shieldSprite")]
 script = ExtResource("9_x73x5")
@@ -206,4 +214,5 @@ enemyController = NodePath("../../..")
 [connection signal="repelled" from="." to="EnemyMovement" method="_on_enemy_repelled"]
 [connection signal="enemyDeath" from="EnemyHealth" to="." method="RemoveFromSpawner"]
 [connection signal="enemyDeath" from="EnemyHealth" to="TargetPointer" method="DestroyRotator"]
+[connection signal="body_entered" from="EnemyRepelled" to="EnemyRepelled" method="BodyInRepelArea"]
 [connection signal="body_entered" from="EnemyDetection" to="EnemyDetection" method="_on_body_entered"]
