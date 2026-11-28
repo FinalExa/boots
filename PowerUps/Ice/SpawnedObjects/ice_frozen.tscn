@@ -1,7 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://dvj10p5mrmost"]
+[gd_scene load_steps=3 format=3 uid="uid://dvj10p5mrmost"]
 
 [ext_resource type="Script" path="res://PowerUps/Ice/SpawnedObjects/Scripts/IceFrozen.gd" id="1_cx0ea"]
+[ext_resource type="Texture2D" uid="uid://c8owpl4ilsy22" path="res://PowerUps/Ice/Sprites/ice_frozen.png" id="2_vvfvg"]
 
 [node name="IceFrozen" type="Node2D"]
 script = ExtResource("1_cx0ea")
 effectName = "IceFrozen"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_vvfvg")

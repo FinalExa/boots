@@ -9,9 +9,10 @@ signal repelled
 @export var enemyRotator: EnemyRotator
 @export var enemyAttack: ExecuteAttack
 @export var enemyHealth: EnemyHealth
+@export var enemyStunned: EnemyStunned
 @export var enemyShielded: EnemyShielded
-@export var targetPointer: TargetPointer
 @export var enemySprite: AnimatedSprite2D
+@export var targetPointer: TargetPointer
 @export var attackDistance: float
 @export var damageImmunityDuration: float
 @export var attachedObjects: Node2D
@@ -35,7 +36,7 @@ func _physics_process(_delta):
 
 func ReceiveDamage(damage: float, repelDistance: float, repelDirection: Vector2, repelTime: float, damageSource: Node):
 	emit_signal("damaged", damage, damageSource)
-	ForceStopAttack()
+	ForceStopAttacks()
 	if (repelTime > 0):
 		emit_signal("repelled")
 		enemyRepelled.SetRepelled(repelDistance, repelDirection, repelTime)
@@ -44,14 +45,15 @@ func ReceiveDamage(damage: float, repelDistance: float, repelDirection: Vector2,
 
 func DealTrueDamage(damage: float, repelDistance: float, repelDirection: Vector2, repelTime: float, damageSource: Node2D):
 	emit_signal("damaged", damage, damageSource)
-	ForceStopAttack()
+	ForceStopAttacks()
 	if (repelTime > 0):
 		emit_signal("repelled")
 		enemyRepelled.SetRepelled(repelDistance, repelDirection, repelTime)
 
-func ForceStopAttack():
-	if (enemyAttack.attackLaunched):
-		enemyAttack.ForceStartCooldown()
+func ForceStopAttacks():
+	for i in allEnemyAttacks.size():
+		if (allEnemyAttacks[i].attackLaunched):
+			allEnemyAttacks[i].ForceStartCooldown()
 
 func ImmunityTimer(delta):
 	if (damageImmunity):

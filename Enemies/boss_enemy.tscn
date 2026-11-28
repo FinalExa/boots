@@ -1,10 +1,11 @@
-[gd_scene load_steps=31 format=3 uid="uid://fwakgei7q0si"]
+[gd_scene load_steps=33 format=3 uid="uid://fwakgei7q0si"]
 
 [ext_resource type="Script" path="res://Enemies/Scripts/Boss/BossController.gd" id="1_c3stw"]
 [ext_resource type="Texture2D" uid="uid://kfh8fev8822t" path="res://Enemies/Sprites/boss_1.png" id="2_uqy11"]
 [ext_resource type="Texture2D" uid="uid://btho6rt15jl8m" path="res://Enemies/Sprites/shielderEnemyShield.png" id="4_6dku4"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyHealth.gd" id="5_ycgvq"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyMovement.gd" id="6_75hff"]
+[ext_resource type="Script" path="res://Enemies/Scripts/EnemyStunned.gd" id="7_40ir3"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyRepelled.gd" id="7_gjggq"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyShielded.gd" id="8_xv3h3"]
 [ext_resource type="Script" path="res://Enemies/Scripts/Boss/BossRobotMissileCheck.gd" id="8_xvxff"]
@@ -14,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bj3qv0guy03wx" path="res://Enemies/Attacks/boss_robot_missile_attack.tscn" id="12_57cby"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyDetection.gd" id="13_y40se"]
 [ext_resource type="PackedScene" uid="uid://3ms2pcxo1p7d" path="res://MapObjectives/target_pointer.tscn" id="15_otaas"]
+[ext_resource type="Script" path="res://Enemies/Scripts/BehaviorTree/TaskEnemyIsStunned.gd" id="16_1s4tm"]
 [ext_resource type="Script" path="res://BehaviorTree/Scripts/BehaviorTree.gd" id="16_revh2"]
 [ext_resource type="Script" path="res://BehaviorTree/Scripts/BT_Sequence.gd" id="17_6skfq"]
 [ext_resource type="Script" path="res://BehaviorTree/Scripts/BT_Selector.gd" id="18_eahdh"]
@@ -70,7 +72,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5l0v"]
 radius = 1920.27
 
-[node name="BossEnemy" type="CharacterBody2D" node_paths=PackedStringArray("bossRobotMissileCheck", "enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyShielded", "targetPointer", "enemySprite", "attachedObjects", "allEnemyAttacks")]
+[node name="BossEnemy" type="CharacterBody2D" node_paths=PackedStringArray("bossRobotMissileCheck", "enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyStunned", "enemyShielded", "enemySprite", "targetPointer", "attachedObjects", "allEnemyAttacks")]
 script = ExtResource("1_c3stw")
 bossRobotMissileCheck = NodePath("BossRobotMissileCheck")
 enemyMovement = NodePath("EnemyMovement")
@@ -78,9 +80,10 @@ enemyRepelled = NodePath("EnemyRepelled")
 enemyRotator = NodePath("EnemyRotator")
 enemyAttack = NodePath("EnemyRotator/BossRobotMainAttack")
 enemyHealth = NodePath("EnemyHealth")
+enemyStunned = NodePath("EnemyStunned")
 enemyShielded = NodePath("EnemyShielded")
-targetPointer = NodePath("TargetPointer")
 enemySprite = NodePath("EnemySprite")
+targetPointer = NodePath("TargetPointer")
 attackDistance = 500.0
 damageImmunityDuration = 0.3
 attachedObjects = NodePath("AttachedObjects")
@@ -118,6 +121,10 @@ repathTimerDuration = 0.25
 script = ExtResource("7_gjggq")
 enemyController = NodePath("..")
 repelledDivider = 2.0
+
+[node name="EnemyStunned" type="Node" parent="." node_paths=PackedStringArray("enemyController")]
+script = ExtResource("7_40ir3")
+enemyController = NodePath("..")
 
 [node name="EnemyShielded" type="Node" parent="." node_paths=PackedStringArray("shieldSprite")]
 script = ExtResource("8_xv3h3")
@@ -190,7 +197,11 @@ root = NodePath("BT_Sequence")
 
 [node name="BT_Sequence" type="Node" parent="BehaviorTree" node_paths=PackedStringArray("children")]
 script = ExtResource("17_6skfq")
-children = [NodePath("TaskEnemyRepelled"), NodePath("TaskEnemyIsAttackingMissiles"), NodePath("TaskEnemyIsAttacking"), NodePath("BT_Selector"), NodePath("TaskEnemyStartAttack"), NodePath("TaskChasePlayer")]
+children = [NodePath("TaskEnemyIsStunned"), NodePath("TaskEnemyRepelled"), NodePath("TaskEnemyIsAttackingMissiles"), NodePath("TaskEnemyIsAttacking"), NodePath("BT_Selector"), NodePath("TaskEnemyStartAttack"), NodePath("TaskChasePlayer")]
+
+[node name="TaskEnemyIsStunned" type="Node" parent="BehaviorTree/BT_Sequence" node_paths=PackedStringArray("enemyController")]
+script = ExtResource("16_1s4tm")
+enemyController = NodePath("../../..")
 
 [node name="TaskEnemyRepelled" type="Node" parent="BehaviorTree/BT_Sequence" node_paths=PackedStringArray("enemyController")]
 script = ExtResource("18_rkwvj")

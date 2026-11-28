@@ -14,4 +14,4 @@ attackSounds = [null, null, null, null, null, null, null, null, null]
 [node name="ObjectSpawner" type="Node2D" parent="."]
 position = Vector2(0, -160)
 script = ExtResource("2_lkr3d")
-objectPath = "res://Enemies/boss_missile.tscn"
+objectPath = "res://Enemies/Attacks/Projectiles/boss_missile.tscn"

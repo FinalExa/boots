@@ -1,9 +1,10 @@
-[gd_scene load_steps=23 format=3 uid="uid://dmsj3saq77nmk"]
+[gd_scene load_steps=25 format=3 uid="uid://dmsj3saq77nmk"]
 
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyController.gd" id="1_q1ubi"]
 [ext_resource type="Texture2D" uid="uid://c4yqpjogtbqyj" path="res://Enemies/Sprites/enemy_spinner.png" id="3_ysjop"]
 [ext_resource type="Texture2D" uid="uid://btho6rt15jl8m" path="res://Enemies/Sprites/shielderEnemyShield.png" id="5_0wn0y"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyHealth.gd" id="6_pjik1"]
+[ext_resource type="Script" path="res://Enemies/Scripts/EnemyStunned.gd" id="7_m3ef7"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyMovement.gd" id="7_pd0o8"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyRepelled.gd" id="8_5tpfh"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyShielded.gd" id="9_f2nnh"]
@@ -12,6 +13,7 @@
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyRotator.gd" id="11_8h7wm"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyDetection.gd" id="13_s2w1a"]
 [ext_resource type="PackedScene" uid="uid://3ms2pcxo1p7d" path="res://MapObjectives/target_pointer.tscn" id="14_qunpg"]
+[ext_resource type="Script" path="res://Enemies/Scripts/BehaviorTree/TaskEnemyIsStunned.gd" id="15_bgrn4"]
 [ext_resource type="Script" path="res://BehaviorTree/Scripts/BehaviorTree.gd" id="15_s2fwd"]
 [ext_resource type="Script" path="res://BehaviorTree/Scripts/BT_Sequence.gd" id="16_rnhuj"]
 [ext_resource type="Script" path="res://Enemies/Scripts/BehaviorTree/TaskEnemyRepelled.gd" id="17_0mi88"]
@@ -40,16 +42,17 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5l0v"]
 radius = 704.045
 
-[node name="EnemySpinner" type="CharacterBody2D" node_paths=PackedStringArray("enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyShielded", "targetPointer", "enemySprite", "attachedObjects", "allEnemyAttacks")]
+[node name="EnemySpinner" type="CharacterBody2D" node_paths=PackedStringArray("enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyStunned", "enemyShielded", "enemySprite", "targetPointer", "attachedObjects", "allEnemyAttacks")]
 script = ExtResource("1_q1ubi")
 enemyMovement = NodePath("EnemyMovement")
 enemyRepelled = NodePath("EnemyRepelled")
 enemyRotator = NodePath("EnemyRotator")
 enemyAttack = NodePath("EnemyRotator/EnemySpinAttack")
 enemyHealth = NodePath("EnemyHealth")
+enemyStunned = NodePath("EnemyStunned")
 enemyShielded = NodePath("EnemyShielded")
-targetPointer = NodePath("TargetPointer")
 enemySprite = NodePath("EnemySprite")
+targetPointer = NodePath("TargetPointer")
 attackDistance = 200.0
 damageImmunityDuration = 0.3
 attachedObjects = NodePath("AttachedObjects")
@@ -86,6 +89,10 @@ repathTimerDuration = 0.25
 
 [node name="EnemyRepelled" type="Node" parent="." node_paths=PackedStringArray("enemyController")]
 script = ExtResource("8_5tpfh")
+enemyController = NodePath("..")
+
+[node name="EnemyStunned" type="Node" parent="." node_paths=PackedStringArray("enemyController")]
+script = ExtResource("7_m3ef7")
 enemyController = NodePath("..")
 
 [node name="EnemyShielded" type="Node" parent="." node_paths=PackedStringArray("shieldSprite")]
@@ -147,7 +154,11 @@ root = NodePath("BT_Sequence")
 
 [node name="BT_Sequence" type="Node" parent="BehaviorTree" node_paths=PackedStringArray("children")]
 script = ExtResource("16_rnhuj")
-children = [NodePath("TaskEnemyRepelled"), NodePath("TaskEnemyIsAttacking"), NodePath("TaskEnemyStartAttack"), NodePath("TaskChasePlayer")]
+children = [NodePath("TaskEnemyIsStunned"), NodePath("TaskEnemyRepelled"), NodePath("TaskEnemyIsAttacking"), NodePath("TaskEnemyStartAttack"), NodePath("TaskChasePlayer")]
+
+[node name="TaskEnemyIsStunned" type="Node" parent="BehaviorTree/BT_Sequence" node_paths=PackedStringArray("enemyController")]
+script = ExtResource("15_bgrn4")
+enemyController = NodePath("../../..")
 
 [node name="TaskEnemyRepelled" type="Node" parent="BehaviorTree/BT_Sequence" node_paths=PackedStringArray("enemyController")]
 script = ExtResource("17_0mi88")
