@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dw5ojxqntcq7c"]
+[gd_scene load_steps=23 format=3 uid="uid://dw5ojxqntcq7c"]
 
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyController.gd" id="1_3ntx5"]
 [ext_resource type="Texture2D" uid="uid://bpijcc185t3d6" path="res://Enemies/Sprites/enemy_machinegun.png" id="2_ehrlc"]
@@ -22,10 +22,25 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_2vjwt"]
 radius = 48.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1s0c"]
+atlas = ExtResource("2_ehrlc")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bn1x8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1s0c")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5l0v"]
 radius = 704.045
 
-[node name="EnemyMachinegun" type="CharacterBody2D" node_paths=PackedStringArray("enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyShielded", "targetPointer", "attachedObjects", "allEnemyAttacks")]
+[node name="EnemyMachinegun" type="CharacterBody2D" node_paths=PackedStringArray("enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyShielded", "targetPointer", "enemySprite", "attachedObjects", "allEnemyAttacks")]
 script = ExtResource("1_3ntx5")
 enemyMovement = NodePath("EnemyMovement")
 enemyRepelled = NodePath("EnemyRepelled")
@@ -34,7 +49,8 @@ enemyAttack = NodePath("EnemyRotator/EnemyMachinegunAttack")
 enemyHealth = NodePath("EnemyHealth")
 enemyShielded = NodePath("EnemyShielded")
 targetPointer = NodePath("TargetPointer")
-attackDistance = 1000.0
+enemySprite = NodePath("EnemySprite")
+attackDistance = 750.0
 damageImmunityDuration = 0.3
 attachedObjects = NodePath("AttachedObjects")
 allEnemyAttacks = [NodePath("EnemyRotator/EnemyMachinegunAttack")]
@@ -44,11 +60,9 @@ allEnemyAttacks = [NodePath("EnemyRotator/EnemyMachinegunAttack")]
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_2vjwt")
 
-[node name="EnemySprite" type="Sprite2D" parent="."]
-texture = ExtResource("2_ehrlc")
-
-[node name="EnemySpriteAngry" type="Sprite2D" parent="."]
-texture = ExtResource("2_ehrlc")
+[node name="EnemySprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_bn1x8")
+autoplay = "default"
 
 [node name="ShieldSprite" type="Sprite2D" parent="."]
 position = Vector2(2.86102e-06, 2.86102e-06)
@@ -113,11 +127,11 @@ position = Vector2(0, -64)
 attackSounds = [null, null, null, null, null, null, null, null, null, null]
 characterRef = NodePath("../..")
 
-[node name="EnemyDetection" type="Area2D" parent="." node_paths=PackedStringArray("enemyController", "normalSprite", "angrySprite")]
+[node name="EnemyDetection" type="Area2D" parent="." node_paths=PackedStringArray("enemyController", "sprite")]
 script = ExtResource("12_0le7w")
 enemyController = NodePath("..")
-normalSprite = NodePath("../EnemySprite")
-angrySprite = NodePath("../EnemySpriteAngry")
+sprite = NodePath("../EnemySprite")
+stopSwapSprite = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetection"]
 shape = SubResource("CircleShape2D_j5l0v")

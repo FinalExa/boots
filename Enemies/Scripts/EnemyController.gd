@@ -11,6 +11,7 @@ signal repelled
 @export var enemyHealth: EnemyHealth
 @export var enemyShielded: EnemyShielded
 @export var targetPointer: TargetPointer
+@export var enemySprite: AnimatedSprite2D
 @export var attackDistance: float
 @export var damageImmunityDuration: float
 @export var attachedObjects: Node2D

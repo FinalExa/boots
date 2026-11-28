@@ -70,7 +70,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5l0v"]
 radius = 1920.27
 
-[node name="BossEnemy" type="CharacterBody2D" node_paths=PackedStringArray("bossRobotMissileCheck", "enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyShielded", "targetPointer", "attachedObjects", "allEnemyAttacks")]
+[node name="BossEnemy" type="CharacterBody2D" node_paths=PackedStringArray("bossRobotMissileCheck", "enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyShielded", "targetPointer", "enemySprite", "attachedObjects", "allEnemyAttacks")]
 script = ExtResource("1_c3stw")
 bossRobotMissileCheck = NodePath("BossRobotMissileCheck")
 enemyMovement = NodePath("EnemyMovement")
@@ -80,6 +80,7 @@ enemyAttack = NodePath("EnemyRotator/BossRobotMainAttack")
 enemyHealth = NodePath("EnemyHealth")
 enemyShielded = NodePath("EnemyShielded")
 targetPointer = NodePath("TargetPointer")
+enemySprite = NodePath("EnemySprite")
 attackDistance = 500.0
 damageImmunityDuration = 0.3
 attachedObjects = NodePath("AttachedObjects")
@@ -91,7 +92,6 @@ shape = SubResource("CircleShape2D_njau4")
 
 [node name="EnemySprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_febup")
-animation = &"gun_attack"
 autoplay = "default"
 
 [node name="ShieldSprite" type="Sprite2D" parent="."]
@@ -161,15 +161,18 @@ pointer = NodePath("Pointer")
 [node name="Pointer" type="Node2D" parent="EnemyRotator"]
 position = Vector2(0, -64)
 
-[node name="BossRobotMainAttack" parent="EnemyRotator" node_paths=PackedStringArray("characterRef") instance=ExtResource("11_j28ht")]
+[node name="BossRobotMainAttack" parent="EnemyRotator" node_paths=PackedStringArray("attackSounds", "characterRef") instance=ExtResource("11_j28ht")]
+attackSounds = [null, null, null, null, null, null, null, null, null]
 characterRef = NodePath("../..")
 
-[node name="BossRobotMissileAttack" parent="EnemyRotator" node_paths=PackedStringArray("characterRef") instance=ExtResource("12_57cby")]
+[node name="BossRobotMissileAttack" parent="EnemyRotator" node_paths=PackedStringArray("attackSounds", "characterRef") instance=ExtResource("12_57cby")]
+attackSounds = [null, null, null, null, null, null, null, null, null]
 characterRef = NodePath("../..")
 
-[node name="EnemyDetection" type="Area2D" parent="." node_paths=PackedStringArray("enemyController")]
+[node name="EnemyDetection" type="Area2D" parent="." node_paths=PackedStringArray("enemyController", "sprite")]
 script = ExtResource("13_y40se")
 enemyController = NodePath("..")
+sprite = NodePath("../EnemySprite")
 stopSwapSprite = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetection"]

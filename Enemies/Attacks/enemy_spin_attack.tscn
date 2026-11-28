@@ -7,12 +7,12 @@
 
 [node name="EnemySpinAttack" type="Node2D" node_paths=PackedStringArray("attackHitboxes", "attackSounds")]
 script = ExtResource("1_4tlqn")
-attackDuration = 30
+attackDuration = 45
 attackCooldown = 60
-attackPhasesLaunch = Array[int]([0, 10, 15, 20, 25])
-attackHitboxes = [NodePath("Sprite2D"), NodePath("EnemyAttackHitbox"), NodePath("EnemyAttackHitbox2"), NodePath("EnemyAttackHitbox3"), NodePath("EnemyAttackHitbox4")]
-attackSounds = [null, null, null, null, null]
-attackMovements = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0])
+attackPhasesLaunch = Array[int]([0, 20, 25, 30, 35, 40])
+attackHitboxes = [NodePath("Sprite2D"), NodePath("EnemyAttackHitbox"), NodePath("EnemyAttackHitbox2"), NodePath("EnemyAttackHitbox3"), NodePath("EnemyAttackHitbox4"), NodePath("EnemyAttackHitbox")]
+attackSounds = [null, null, null, null, null, null]
+attackMovements = Array[float]([0.0, 200.0, 200.0, 200.0, 200.0, 200.0])
 
 [node name="EnemyDirect" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_idxn4")

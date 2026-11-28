@@ -2,8 +2,8 @@ class_name EnemyShielding
 extends Area2D
 
 @export var controllerRef: EnemyController
-@export var baseSprite: Sprite2D
-@export var shieldingSprite: Sprite2D
+@export var sprite: AnimatedSprite2D
+@export var shieldingAnimationName: String
 @export var shieldCooldown: float
 var shieldTimer: float
 var possibleEnemies: Array[EnemyController]
@@ -33,12 +33,10 @@ func SelectAllyToShield():
 		if (selectedEnemy != null):
 			isShielding = selectedEnemy.enemyShielded
 			isShielding.SetShielded(self)
-			baseSprite.hide()
-			shieldingSprite.show()
+			sprite.play(shieldingAnimationName)
 
 func RemoveShield():
-	baseSprite.show()
-	shieldingSprite.hide()
+	sprite.play("default")
 	isShielding.shieldSprite.hide()
 	isShielding.shieldedBy = null
 	isShielding = null
