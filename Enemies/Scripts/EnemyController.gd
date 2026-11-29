@@ -19,7 +19,6 @@ signal repelled
 @export var attachedObjects: Node2D
 @export var allEnemyAttacks: Array[ExecuteAttack]
 
-
 var playerRef: PlayerCharacter
 var damageImmunityTimer: float
 var repelledTimer: float
@@ -60,7 +59,7 @@ func ForceStopAttacks():
 
 func ImmunityTimer(delta):
 	if (damageImmunity):
-		if (damageImmunityTimer>0):
+		if (damageImmunityTimer > 0):
 			damageImmunityTimer -= delta
 		else:
 			damageImmunity = false
