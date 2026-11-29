@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://ctah4a62uicsr"]
+[gd_scene load_steps=30 format=3 uid="uid://ctah4a62uicsr"]
 
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyController.gd" id="1_exjgg"]
 [ext_resource type="Texture2D" uid="uid://cnfsx1070f5on" path="res://Enemies/Sprites/shielderEnemy.png" id="2_duyna"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyStunned.gd" id="7_bci2b"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyShielded.gd" id="7_p0pxy"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyRotator.gd" id="7_tptxh"]
+[ext_resource type="Script" path="res://Enemies/Scripts/EnemyEffects.gd" id="8_81lyt"]
 [ext_resource type="PackedScene" uid="uid://cusd56vuia7wr" path="res://Enemies/enemy_health_bar.tscn" id="9_hvf33"]
 [ext_resource type="PackedScene" uid="uid://bgjv6lgajea0e" path="res://Enemies/Attacks/shielder_shoot_attack.tscn" id="11_lle4j"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyDetection.gd" id="11_u72jk"]
@@ -61,7 +62,7 @@ radius = 1089.44
 [sub_resource type="CircleShape2D" id="CircleShape2D_n2qao"]
 radius = 576.0
 
-[node name="ShielderEnemy" type="CharacterBody2D" node_paths=PackedStringArray("enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyStunned", "enemyShielded", "enemySprite", "targetPointer", "attachedObjects", "allEnemyAttacks")]
+[node name="ShielderEnemy" type="CharacterBody2D" node_paths=PackedStringArray("enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyStunned", "enemyEffects", "enemyShielded", "enemySprite", "targetPointer", "attachedObjects", "allEnemyAttacks")]
 script = ExtResource("1_exjgg")
 enemyMovement = NodePath("EnemyMovement")
 enemyRepelled = NodePath("EnemyRepelled")
@@ -69,6 +70,7 @@ enemyRotator = NodePath("EnemyRotator")
 enemyAttack = NodePath("EnemyRotator/ShielderShootAttack")
 enemyHealth = NodePath("EnemyHealth")
 enemyStunned = NodePath("EnemyStunned")
+enemyEffects = NodePath("EnemyEffects")
 enemyShielded = NodePath("EnemyShielded")
 enemySprite = NodePath("EnemySprite")
 targetPointer = NodePath("TargetPointer")
@@ -114,6 +116,10 @@ shape = SubResource("CircleShape2D_fh74e")
 
 [node name="EnemyStunned" type="Node" parent="." node_paths=PackedStringArray("enemyController")]
 script = ExtResource("7_bci2b")
+enemyController = NodePath("..")
+
+[node name="EnemyEffects" type="Node2D" parent="." node_paths=PackedStringArray("enemyController")]
+script = ExtResource("8_81lyt")
 enemyController = NodePath("..")
 
 [node name="EnemyShielded" type="Node" parent="." node_paths=PackedStringArray("shieldSprite")]

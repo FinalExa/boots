@@ -73,8 +73,7 @@ func DamageEnemies():
 
 func CheckForEffects(enemy: EnemyController):
 	if (hasEffect && effect != ""):
-		var spawnedEffect: EffectOverTime = SpawnEffectOverTime(currentEffectDamage, currentEffectDuration)
-		enemy.SetEffectOverTime(spawnedEffect)
+		enemy.enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 
 func AutoTriggerExplosion():
 	if (explodeWhenOneEnemyIsInRange && enemiesInRange.size() > 0):

@@ -68,7 +68,7 @@ func EffectOverTimeTimer(delta):
 				ExecuteEffect(delta)
 			else:
 				OnEffectEnd()
-		ref.UnsetEffectOverTime(self)
+		ref.enemyEffects.UnsetEffectOverTime(self)
 
 func End():
 	timer = 0

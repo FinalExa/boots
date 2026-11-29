@@ -52,14 +52,14 @@ func DoDamageAndEffects():
 	if (ref != null && ref is EnemyController && !damagedEnemies.has(ref)):
 		if (currentDamage > 0):
 			ref.DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
-		ref.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
+		ref.enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 		damagedEnemies.push_back(ref)
 	if (enemiesInRange.size() > 0):
 		for i in enemiesInRange.size():
 			if (!damagedEnemies.has(enemiesInRange[i])):
 				if (currentDamage > 0):
 					enemiesInRange[i].DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
-				enemiesInRange[i].SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
+				enemiesInRange[i].enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 				damagedEnemies.push_back(enemiesInRange[i])
 
 func DamageOverTime(delta):

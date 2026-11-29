@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://fwakgei7q0si"]
+[gd_scene load_steps=35 format=3 uid="uid://fwakgei7q0si"]
 
 [ext_resource type="Script" path="res://Enemies/Scripts/Boss/BossController.gd" id="1_c3stw"]
 [ext_resource type="Texture2D" uid="uid://kfh8fev8822t" path="res://Enemies/Sprites/boss_1.png" id="2_uqy11"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyMovement.gd" id="6_75hff"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyStunned.gd" id="7_40ir3"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyRepelled.gd" id="7_gjggq"]
+[ext_resource type="Script" path="res://Enemies/Scripts/EnemyEffects.gd" id="8_op16a"]
 [ext_resource type="Script" path="res://Enemies/Scripts/EnemyShielded.gd" id="8_xv3h3"]
 [ext_resource type="Script" path="res://Enemies/Scripts/Boss/BossRobotMissileCheck.gd" id="8_xvxff"]
 [ext_resource type="PackedScene" uid="uid://cusd56vuia7wr" path="res://Enemies/enemy_health_bar.tscn" id="9_avjfm"]
@@ -75,7 +76,7 @@ radius = 72.4431
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5l0v"]
 radius = 1920.27
 
-[node name="BossEnemy" type="CharacterBody2D" node_paths=PackedStringArray("bossRobotMissileCheck", "enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyStunned", "enemyShielded", "enemySprite", "targetPointer", "attachedObjects", "allEnemyAttacks")]
+[node name="BossEnemy" type="CharacterBody2D" node_paths=PackedStringArray("bossRobotMissileCheck", "enemyMovement", "enemyRepelled", "enemyRotator", "enemyAttack", "enemyHealth", "enemyStunned", "enemyEffects", "enemyShielded", "enemySprite", "targetPointer", "attachedObjects", "allEnemyAttacks")]
 script = ExtResource("1_c3stw")
 bossRobotMissileCheck = NodePath("BossRobotMissileCheck")
 enemyMovement = NodePath("EnemyMovement")
@@ -84,6 +85,7 @@ enemyRotator = NodePath("EnemyRotator")
 enemyAttack = NodePath("EnemyRotator/BossRobotMainAttack")
 enemyHealth = NodePath("EnemyHealth")
 enemyStunned = NodePath("EnemyStunned")
+enemyEffects = NodePath("EnemyEffects")
 enemyShielded = NodePath("EnemyShielded")
 enemySprite = NodePath("EnemySprite")
 targetPointer = NodePath("TargetPointer")
@@ -131,6 +133,10 @@ shape = SubResource("CircleShape2D_32vrx")
 
 [node name="EnemyStunned" type="Node" parent="." node_paths=PackedStringArray("enemyController")]
 script = ExtResource("7_40ir3")
+enemyController = NodePath("..")
+
+[node name="EnemyEffects" type="Node2D" parent="." node_paths=PackedStringArray("enemyController")]
+script = ExtResource("8_op16a")
 enemyController = NodePath("..")
 
 [node name="EnemyShielded" type="Node" parent="." node_paths=PackedStringArray("shieldSprite")]

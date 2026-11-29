@@ -63,10 +63,10 @@ func DoDamage():
 func ApplyDOT():
 	if (hasEffect):
 		if (ref != null && ref is EnemyController):
-			ref.SetEffectOverTime(SpawnEffectOverTime(currentDOT, currentDOTDuration))
+			ref.enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentDOT, currentDOTDuration))
 		if (enemiesInRange.size() > 0):
 			for i in enemiesInRange.size():
-				enemiesInRange[i].SetEffectOverTime(SpawnEffectOverTime(currentDOT, currentDOTDuration))
+				enemiesInRange[i].enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentDOT, currentDOTDuration))
 
 func ApplyAttachable():
 	if (hasAttachable):
