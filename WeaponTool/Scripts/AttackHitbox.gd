@@ -23,10 +23,16 @@ func GetCollision():
 
 func Disable():
 	self.hide()
+	call_deferred("SetDisabled")
+
+func SetDisabled():
 	if (collisionShape != null): collisionShape.disabled = true
 	if (collisionPolygon != null): collisionPolygon.disabled = true
 
 func Enable():
 	self.show()
+	call_deferred("SetEnabled")
+
+func SetEnabled():
 	if (collisionShape != null): collisionShape.disabled = false
 	if (collisionPolygon != null): collisionPolygon.disabled = false

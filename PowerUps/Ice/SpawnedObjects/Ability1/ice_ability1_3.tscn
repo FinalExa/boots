@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cujsy73lg66yl" path="res://PowerUps/Ice/Sprites/ice_mist.png" id="2_6urt6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_112l4"]
-radius = 256.0
+radius = 192.167
 
 [node name="IceAbility1_3" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
 script = ExtResource("1_j1s0p")
@@ -20,8 +20,8 @@ effectDamage = 15.0
 effectDuration = 8.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(7.62939e-06, 7.62939e-06)
-scale = Vector2(4, 4)
+position = Vector2(5.72205e-06, 5.72205e-06)
+scale = Vector2(3, 3)
 texture = ExtResource("2_6urt6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

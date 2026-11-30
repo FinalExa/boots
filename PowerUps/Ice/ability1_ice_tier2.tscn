@@ -17,78 +17,78 @@ powerUpFaction = 2
 [node name="ObjectSpawner1" type="Node2D" parent="1"]
 position = Vector2(0, -256)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_1_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_1_t2.tscn"
 
 [node name="ObjectSpawner2" type="Node2D" parent="1"]
 position = Vector2(-256, -64)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_1_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_1_t2.tscn"
 
 [node name="ObjectSpawner3" type="Node2D" parent="1"]
 position = Vector2(256, -64)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_1_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_1_t2.tscn"
 
 [node name="ObjectSpawner4" type="Node2D" parent="1"]
 position = Vector2(-192, 256)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_1_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_1_t2.tscn"
 
 [node name="ObjectSpawner5" type="Node2D" parent="1"]
 position = Vector2(192, 256)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_1_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_1_t2.tscn"
 
 [node name="2" type="Node2D" parent="."]
 
 [node name="ObjectSpawner1" type="Node2D" parent="2"]
 position = Vector2(0, -320)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_2_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_2_t2.tscn"
 
 [node name="ObjectSpawner2" type="Node2D" parent="2"]
 position = Vector2(-320, -64)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_2_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_2_t2.tscn"
 
 [node name="ObjectSpawner3" type="Node2D" parent="2"]
 position = Vector2(320, -64)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_2_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_2_t2.tscn"
 
 [node name="ObjectSpawner4" type="Node2D" parent="2"]
 position = Vector2(-256, 320)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_2_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_2_t2.tscn"
 
 [node name="ObjectSpawner5" type="Node2D" parent="2"]
 position = Vector2(256, 320)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_2_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_2_t2.tscn"
 
 [node name="3" type="Node2D" parent="."]
 
 [node name="ObjectSpawner1" type="Node2D" parent="3"]
 position = Vector2(0, -384)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_3_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_3_t2.tscn"
 
 [node name="ObjectSpawner2" type="Node2D" parent="3"]
 position = Vector2(-384, -64)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_3_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_3_t2.tscn"
 
 [node name="ObjectSpawner3" type="Node2D" parent="3"]
 position = Vector2(384, -64)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_3_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_3_t2.tscn"
 
 [node name="ObjectSpawner4" type="Node2D" parent="3"]
 position = Vector2(-320, 384)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_3_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_3_t2.tscn"
 
 [node name="ObjectSpawner5" type="Node2D" parent="3"]
 position = Vector2(320, 384)
 script = ExtResource("2_6n5b3")
-objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_3_t2.tscn"
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability1/ice_ability1_3_t2.tscn"

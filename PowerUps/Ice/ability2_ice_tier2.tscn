@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://fluhyjg74lmd"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpAbility.gd" id="1_mq3cn"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_d176o"]
+
+[node name="Ability2IceTier2" type="Node2D" node_paths=PackedStringArray("abilitySpawners1", "abilitySpawners2", "abilitySpawners3")]
+script = ExtResource("1_mq3cn")
+abilitySpawners1 = [NodePath("ObjectSpawner1")]
+abilitySpawners2 = [NodePath("ObjectSpawner2")]
+abilitySpawners3 = [NodePath("ObjectSpawner3")]
+secondAbilitySlot = true
+powerUpName = "Enhanced Ability 2 Ice"
+powerUpDescription = "Creates a huge mist area that damages enemies over time and freezes them."
+powerUpFaction = 2
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_d176o")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_1_t2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_d176o")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_2_t2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_d176o")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Ability2/ice_ability2_3_t2.tscn"

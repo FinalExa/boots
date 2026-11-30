@@ -15,8 +15,8 @@ collisionShape = NodePath("CollisionShape2D")
 sprite = NodePath("Sprite2D")
 powerUpFaction = 2
 hasEffect = true
-effect = "res://PowerUps/Ice/SpawnedObjects/ice_super_thorns.tscn"
-effectDamage = 10.0
+effect = "res://PowerUps/Ice/SpawnedObjects/ice_frozen.tscn"
+effectDamage = 40.0
 effectDuration = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

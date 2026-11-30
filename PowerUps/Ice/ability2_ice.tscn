@@ -10,7 +10,7 @@ abilitySpawners2 = [NodePath("ObjectSpawner2")]
 abilitySpawners3 = [NodePath("ObjectSpawner3")]
 secondAbilitySlot = true
 powerUpName = "Ability 2 Ice"
-powerUpDescription = "Creates a huge mist area that damages enemies over time slows them."
+powerUpDescription = "Creates a huge mist area that damages enemies over time and slows them."
 powerUpFaction = 2
 
 [node name="ObjectSpawner1" type="Node2D" parent="."]
