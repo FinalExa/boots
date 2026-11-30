@@ -9,14 +9,14 @@ radius = 256.125
 [node name="IceAura1" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
 script = ExtResource("1_q1nek")
 iceDamage = 15.0
-duration = 0.2
+duration = 0.3
 collisionShape = NodePath("CollisionShape2D")
 sprite = NodePath("Sprite2D")
 powerUpFaction = 2
 hasEffect = true
 effect = "res://PowerUps/Ice/SpawnedObjects/ice_slow.tscn"
 effectDamage = 2.0
-effectDuration = 1.0
+effectDuration = 3.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.666667, 0.666667)

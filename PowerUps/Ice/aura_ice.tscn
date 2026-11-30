@@ -6,7 +6,7 @@
 [node name="AuraIce" type="Node2D" node_paths=PackedStringArray("spawners")]
 script = ExtResource("1_jh1oc")
 spawners = [NodePath("ObjectSpawner1"), NodePath("ObjectSpawner2"), NodePath("ObjectSpawner3")]
-delay = 0.3
+delay = 1.0
 powerUpName = "Aura Ice"
 powerUpDescription = "Periodically emits an icy mist around you, "
 powerUpFaction = 2
