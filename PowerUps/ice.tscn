@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://civ0yujr7sxw3"]
+[gd_scene load_steps=18 format=3 uid="uid://civ0yujr7sxw3"]
 
 [ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpContainer.gd" id="1_m3uem"]
 [ext_resource type="PackedScene" uid="uid://o2yinv1e7ipa" path="res://PowerUps/Ice/contact_ice.tscn" id="2_khm3b"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bl0rbguws1rga" path="res://PowerUps/Ice/speed_charge_ice.tscn" id="3_ofe6h"]
 [ext_resource type="PackedScene" uid="uid://ce7o0n7pkdgxd" path="res://PowerUps/Ice/aura_ice.tscn" id="4_oaul2"]
 [ext_resource type="PackedScene" uid="uid://db2io0dnd5xwu" path="res://PowerUps/Ice/shoot_ice.tscn" id="5_d5c53"]
+[ext_resource type="PackedScene" uid="uid://b23wg2x6t6u5d" path="res://PowerUps/Ice/speed_charge_ice_tier2.tscn" id="5_uu8pb"]
 [ext_resource type="PackedScene" uid="uid://dbrb5x2fjpbkj" path="res://PowerUps/Ice/trail_ice.tscn" id="6_05q72"]
 [ext_resource type="PackedScene" uid="uid://cyovmehsl3ep4" path="res://PowerUps/Ice/aura_ice_tier2.tscn" id="6_msor2"]
 [ext_resource type="PackedScene" uid="uid://bejwufdfs1jic" path="res://PowerUps/Ice/ability1_ice.tscn" id="7_gvyy3"]
@@ -20,9 +21,9 @@
 [node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
 script = ExtResource("1_m3uem")
 powerUpFaction = 2
-powerUps = [NodePath("ContactIce"), NodePath("ContactIceTier2"), NodePath("SpeedChargeIce"), NodePath("AuraIce"), NodePath("AuraIceTier2"), NodePath("ShootIce"), NodePath("ShootIceTier2"), NodePath("Ability1Ice"), NodePath("Ability1IceTier2"), NodePath("Ability2Ice"), NodePath("Ability2IceTier2"), NodePath("TrailIce"), NodePath("DamagePassiveIce"), NodePath("AreaPassiveIce"), NodePath("TimerPassiveIce")]
-bannedPowerUps = [NodePath("ContactIceTier2"), NodePath("ShootIceTier2"), NodePath("Ability1IceTier2"), NodePath("Ability2IceTier2"), NodePath("AuraIceTier2")]
-forceAtStart = [NodePath("AuraIceTier2")]
+powerUps = [NodePath("ContactIce"), NodePath("ContactIceTier2"), NodePath("SpeedChargeIce"), NodePath("SpeedChargeIceTier2"), NodePath("AuraIce"), NodePath("AuraIceTier2"), NodePath("ShootIce"), NodePath("ShootIceTier2"), NodePath("Ability1Ice"), NodePath("Ability1IceTier2"), NodePath("Ability2Ice"), NodePath("Ability2IceTier2"), NodePath("TrailIce"), NodePath("DamagePassiveIce"), NodePath("AreaPassiveIce"), NodePath("TimerPassiveIce")]
+bannedPowerUps = [NodePath("ContactIceTier2"), NodePath("ShootIceTier2"), NodePath("Ability1IceTier2"), NodePath("Ability2IceTier2"), NodePath("AuraIceTier2"), NodePath("SpeedChargeIceTier2")]
+forceAtStart = [NodePath("SpeedChargeIceTier2")]
 
 [node name="ContactIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("2_khm3b")]
 nextPowerUp = NodePath("../ContactIceTier2")
@@ -30,11 +31,17 @@ nextPowerUp = NodePath("../ContactIceTier2")
 [node name="ContactIceTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("3_8rv40")]
 previousPowerUp = NodePath("../ContactIce")
 
-[node name="SpeedChargeIce" parent="." instance=ExtResource("3_ofe6h")]
+[node name="SpeedChargeIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("3_ofe6h")]
+nextPowerUp = NodePath("../SpeedChargeIceTier2")
 
-[node name="AuraIce" parent="." instance=ExtResource("4_oaul2")]
+[node name="SpeedChargeIceTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("5_uu8pb")]
+previousPowerUp = NodePath("../SpeedChargeIce")
 
-[node name="AuraIceTier2" parent="." instance=ExtResource("6_msor2")]
+[node name="AuraIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("4_oaul2")]
+nextPowerUp = NodePath("../AuraIceTier2")
+
+[node name="AuraIceTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("6_msor2")]
+previousPowerUp = NodePath("../AuraIce")
 
 [node name="ShootIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("5_d5c53")]
 nextPowerUp = NodePath("../ShootIceTier2")

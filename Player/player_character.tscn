@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://dqg13lpbwrv7"]
+[gd_scene load_steps=67 format=3 uid="uid://dqg13lpbwrv7"]
 
 [ext_resource type="Script" path="res://Player/Scripts/PlayerCharacter.gd" id="1_hu618"]
 [ext_resource type="Script" path="res://Player/Scripts/PlayerMovement.gd" id="1_n46fh"]
@@ -63,6 +63,14 @@ specialObjects = Array[String]([])
 [sub_resource type="Resource" id="Resource_bwcpf"]
 script = ExtResource("14_5l6ef")
 powerUpFaction = 1
+damageBonus = 100.0
+timeBonus = 100.0
+sizeBonus = 100.0
+specialObjects = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_v10mr"]
+script = ExtResource("14_5l6ef")
+powerUpFaction = 2
 damageBonus = 100.0
 timeBonus = 100.0
 sizeBonus = 100.0
@@ -298,7 +306,7 @@ playerSpeedThresholds = NodePath("../PlayerSpeedThresholds")
 speedChargeBar = NodePath("../../PlayerUI/HUD/SpeedChargeBar")
 speedChargeLabel = NodePath("../../PlayerUI/HUD/SpeedChargeBar/SpeedChargeStackCount")
 passiveLowTimerCap = 10.0
-powerUpPassiveDataBlocks = Array[ExtResource("14_5l6ef")]([SubResource("Resource_6o6hj"), SubResource("Resource_bwcpf")])
+powerUpPassiveDataBlocks = Array[ExtResource("14_5l6ef")]([SubResource("Resource_6o6hj"), SubResource("Resource_bwcpf"), SubResource("Resource_v10mr")])
 
 [node name="PlayerPassive" type="Node2D" parent="PlayerRotator" node_paths=PackedStringArray("passiveProcs")]
 script = ExtResource("6_oemhe")

@@ -5,7 +5,7 @@
 
 [node name="SpeedChargeIce" type="Node2D" node_paths=PackedStringArray("speedChargeSpawners1", "speedChargeSpawners2", "speedChargeSpawners3")]
 script = ExtResource("1_tyttv")
-speedChargeMaxValue = 2000.0
+speedChargeMaxValue = 8000.0
 speedChargeMaxStacks = 1
 speedChargeSpawners1 = [NodePath("ObjectSpawner1")]
 speedChargeSpawners2 = [NodePath("ObjectSpawner2")]

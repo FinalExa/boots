@@ -8,15 +8,15 @@ radius = 640.05
 
 [node name="IceSpeedCharge3" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
 script = ExtResource("1_hgrdm")
-iceDamage = 10.0
+iceDamage = 30.0
 duration = 1.0
 collisionShape = NodePath("CollisionShape2D")
 sprite = NodePath("Sprite2D")
 powerUpFaction = 2
 hasEffect = true
 effect = "res://PowerUps/Ice/SpawnedObjects/ice_thorns.tscn"
-effectDamage = 30.0
-effectDuration = 15.0
+effectDamage = 25.0
+effectDuration = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-2.28882e-05, -7.62939e-06)

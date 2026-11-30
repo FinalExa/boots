@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjqschxgjal2e"]
+
+[ext_resource type="Script" path="res://PowerUps/Ice/SpawnedObjects/Scripts/Ice.gd" id="1_iylgr"]
+[ext_resource type="Texture2D" uid="uid://bcsaflmypnt2c" path="res://PowerUps/Ice/Sprites/ice_area.png" id="2_tmk05"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_112l4"]
+radius = 448.0
+
+[node name="IceSpeedCharge1T2" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
+script = ExtResource("1_iylgr")
+iceDamage = 15.0
+duration = 1.0
+collisionShape = NodePath("CollisionShape2D")
+sprite = NodePath("Sprite2D")
+powerUpFaction = 2
+hasEffect = true
+effect = "res://PowerUps/Ice/SpawnedObjects/ice_super_thorns.tscn"
+effectDamage = 20.0
+effectDuration = 10.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(9.53674e-06, 9.53674e-06)
+scale = Vector2(1.16667, 1.16667)
+texture = ExtResource("2_tmk05")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_112l4")
+
+[connection signal="body_entered" from="." to="." method="ObjectInArea"]
+[connection signal="body_exited" from="." to="." method="ObjectOutOfArea"]

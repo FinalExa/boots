@@ -8,7 +8,7 @@ radius = 512.063
 
 [node name="IceSpeedCharge2" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
 script = ExtResource("1_rrkpi")
-iceDamage = 10.0
+iceDamage = 20.0
 duration = 1.0
 collisionShape = NodePath("CollisionShape2D")
 sprite = NodePath("Sprite2D")

@@ -21,7 +21,7 @@ var lastDownIndex: int
 var lastUpIndex: int
 
 func _ready():
-	speedChargeBar.hide()
+	if (speedChargePowerUp == null): speedChargeBar.hide()
 	lastDownIndex = -1
 	lastUpIndex = -1
 
