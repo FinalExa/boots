@@ -1,7 +1,39 @@
-[gd_scene load_steps=3 format=3 uid="uid://3bj114kxasu7"]
+[gd_scene load_steps=7 format=3 uid="uid://3bj114kxasu7"]
 
 [ext_resource type="Script" path="res://Player/Scripts/PlayerHitboxData.gd" id="1_bs061"]
 [ext_resource type="Texture2D" uid="uid://0yg2r6hvwsk8" path="res://Player/Sprites/speedHitbox3.png" id="2_uyywn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrre6"]
+atlas = ExtResource("2_uyywn")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owmwk"]
+atlas = ExtResource("2_uyywn")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ujlo"]
+atlas = ExtResource("2_uyywn")
+region = Rect2(256, 0, 128, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_exm17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrre6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owmwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrre6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ujlo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
 
 [node name="ThirdSpeedHitbox" type="Area2D"]
 script = ExtResource("1_bs061")
@@ -18,11 +50,13 @@ clashLossOnImpact = 50.0
 impactTypeIndicator = "res://UI/impact_type_indicator.tscn"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-56, -32, -56, 0, -32, 0, -24, -32, 24, -32, 32, 0, 56, 0, 56, -32, 48, -56, 32, -64, -32, -64, -48, -56)
+polygon = PackedVector2Array(-64, -16, -64, 0, 64, 0, 64, -16, 8, -64, -8, -64)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -32)
-texture = ExtResource("2_uyywn")
+sprite_frames = SubResource("SpriteFrames_exm17")
+autoplay = "default"
+frame_progress = 0.590878
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
