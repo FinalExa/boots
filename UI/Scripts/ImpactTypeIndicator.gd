@@ -40,4 +40,4 @@ func LifeTimer(delta):
 		call_deferred("EndLifeTimer")
 
 func EndLifeTimer():
-	self.get_parent().remove_child(self)
+	self.queue_free()

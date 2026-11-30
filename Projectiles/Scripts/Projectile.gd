@@ -34,7 +34,6 @@ func LifeTime(delta):
 
 func DeleteSelf():
 	if (get_parent() != null):
-		get_parent().remove_child(self)
 		queue_free()
 
 func ReadyOperations():

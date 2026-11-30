@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cl30s1nhnvapp"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpShoot.gd" id="1_be4dv"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_x8pst"]
+
+[node name="ShootIceTier2" type="Node2D" node_paths=PackedStringArray("shootObjectSpawners")]
+script = ExtResource("1_be4dv")
+shootObjectSpawners = [NodePath("ObjectSpawner1"), NodePath("ObjectSpawner2"), NodePath("ObjectSpawner3")]
+powerUpName = "Enhanced Shoot Ice"
+powerUpDescription = "On hit your projectiles create ice super thorns around the enemy hit."
+powerUpFaction = 2
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_x8pst")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Shoot/ice_shoot_1_t2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_x8pst")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Shoot/ice_shoot_2_t2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_x8pst")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Shoot/ice_shoot_3_t2.tscn"

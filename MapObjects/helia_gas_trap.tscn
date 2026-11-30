@@ -5,9 +5,10 @@
 [ext_resource type="Script" path="res://MapObjects/Scripts/DamageNegativeEffect.gd" id="3_phhmc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rintm"]
-radius = 64.0
+radius = 128.25
 
 [node name="HeliaGasTrap" type="Area2D" node_paths=PackedStringArray("passiveNegativeEffect")]
+z_index = 1
 script = ExtResource("1_8rvxw")
 passiveReferenced = 1
 passiveNegativeEffect = NodePath("DamageNegativeEffect")
@@ -16,6 +17,8 @@ passiveNegativeEffect = NodePath("DamageNegativeEffect")
 shape = SubResource("CircleShape2D_rintm")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.8147e-06, -3.8147e-06)
+scale = Vector2(2, 2)
 texture = ExtResource("2_qui75")
 
 [node name="DamageNegativeEffect" type="Node2D" parent="."]
