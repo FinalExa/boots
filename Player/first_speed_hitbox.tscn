@@ -49,7 +49,7 @@ clashLossOnImpact = 200.0
 impactTypeIndicator = "res://UI/impact_type_indicator.tscn"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-16, -32, 16, -32, 16, -40, 8, -64, -8, -64, -16, -40)
+polygon = PackedVector2Array(-16, -32, 0, -48, 16, -32, 16, -56, 0, -64, -16, -56)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -48)
