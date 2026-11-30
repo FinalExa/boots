@@ -15,7 +15,7 @@ func ExecuteTrail(delta):
 		if (trailTimer > 0):
 			trailTimer -= delta
 			return
-		trailTimer = trailInterval
+		trailTimer = trailInterval + delta
 		var index: int = powerUpManager.playerSpeedThresholds.speedIndex
 		if (index == 1): LaunchSpawners(trailSpawners1)
 		else:

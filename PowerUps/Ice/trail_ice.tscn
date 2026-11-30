@@ -8,9 +8,9 @@ script = ExtResource("1_yhdda")
 trailSpawners1 = [NodePath("ObjectSpawner1")]
 trailSpawners2 = [NodePath("ObjectSpawner2")]
 trailSpawners3 = [NodePath("ObjectSpawner3")]
-trailInterval = 0.1
+trailInterval = 0.2
 powerUpName = "Trail Ice"
-powerUpDescription = "Leaves behind you a trail of cold ice that slows enemies down and deals contact damage to them."
+powerUpDescription = "Leaves behind you a trail of cold ice tLeaves behind a trail of ice that slows and deals damage over time to enemies."
 powerUpFaction = 2
 
 [node name="ObjectSpawner1" type="Node2D" parent="."]

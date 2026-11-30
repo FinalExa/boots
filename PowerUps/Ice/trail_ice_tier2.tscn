@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://huf1liyvism0"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpTrail.gd" id="1_tita1"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_tkbr2"]
+
+[node name="TrailIceTier2" type="Node2D" node_paths=PackedStringArray("trailSpawners1", "trailSpawners2", "trailSpawners3")]
+script = ExtResource("1_tita1")
+trailSpawners1 = [NodePath("ObjectSpawner1")]
+trailSpawners2 = [NodePath("ObjectSpawner2")]
+trailSpawners3 = [NodePath("ObjectSpawner3")]
+trailInterval = 0.2
+powerUpName = "Enhanced Trail Ice"
+powerUpDescription = "Leaves behind you a trail of cold ice tLeaves behind a trail of ice that freezes and deals damage over time to enemies."
+powerUpFaction = 2
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_tkbr2")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Trail/ice_trail_1_t2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_tkbr2")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Trail/ice_trail_2_t2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_tkbr2")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/Trail/ice_trail_3_t2.tscn"

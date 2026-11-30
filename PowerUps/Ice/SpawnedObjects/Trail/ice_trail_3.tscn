@@ -4,13 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bqcj8rl7shy3y" path="res://PowerUps/Ice/Sprites/ice_floor.png" id="2_oxfk3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_clsv8"]
-size = Vector2(128, 256)
+size = Vector2(128, 512)
 
 [node name="IceTrail3" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
 script = ExtResource("1_r0ebx")
-iceDamage = 6.0
+iceDamageOverTime = 24.0
 duration = 2.0
-reEnterDamage = true
 collisionShape = NodePath("CollisionShape2D")
 sprite = NodePath("Sprite2D")
 powerUpFaction = 2
@@ -21,8 +20,8 @@ effectDuration = 3.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(2.86102e-06, 9.53674e-07)
-scale = Vector2(2, 2)
+position = Vector2(2.86102e-06, 7.62939e-06)
+scale = Vector2(2, 4)
 texture = ExtResource("2_oxfk3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
