@@ -23,7 +23,7 @@ texture = ExtResource("2_qui75")
 
 [node name="DamageNegativeEffect" type="Node2D" parent="."]
 script = ExtResource("3_phhmc")
-damageOverTime = 25.0
+damageOverTime = 50.0
 
 [connection signal="body_entered" from="." to="." method="PlayerIn"]
 [connection signal="body_entered" from="." to="DamageNegativeEffect" method="PlayerIn"]
