@@ -13,4 +13,4 @@ func ExecuteEffect(_delta):
 		var thorn: IceThorn = spawnerRef.SpawnObject()
 		thorn.global_position = self.global_position + Vector2(randf_range(-spawnRangeValue, spawnRangeValue), randf_range(-spawnRangeValue, spawnRangeValue))
 		thorn.Initialize(damage, duration)
-	ref.UnsetEffectOverTime(self)
+	ref.enemyEffects.UnsetEffectOverTime(self)

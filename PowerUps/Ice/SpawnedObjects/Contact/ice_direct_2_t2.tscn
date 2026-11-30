@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://PowerUps/Ice/SpawnedObjects/Scripts/Ice.gd" id="1_m8jti"]
 
-[node name="IceDirect3T2" type="Node2D"]
+[node name="IceDirect2T2" type="Node2D"]
 script = ExtResource("1_m8jti")
-iceDamage = 37.5
+iceDamage = 25.0
 powerUpFaction = 2
 hasEffect = true
-effect = "res://PowerUps/Ice/SpawnedObjects/ice_frozen.tscn"
-effectDamage = 100.0
-effectDuration = 5.0
+effect = "res://PowerUps/Ice/SpawnedObjects/ice_super_thorns.tscn"
+effectDamage = 40.0
+effectDuration = 10.0

@@ -50,16 +50,16 @@ func IncreaseStats(dataBlock: PowerUpPassiveDataBlock):
 
 func DoDamageAndEffects():
 	if (ref != null && ref is EnemyController && !damagedEnemies.has(ref)):
+		ref.enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 		if (currentDamage > 0):
 			ref.DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
-		ref.enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 		damagedEnemies.push_back(ref)
 	if (enemiesInRange.size() > 0):
 		for i in enemiesInRange.size():
-			if (!damagedEnemies.has(enemiesInRange[i])):
+			if (enemiesInRange[i] != null && !damagedEnemies.has(enemiesInRange[i])):
+				enemiesInRange[i].enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 				if (currentDamage > 0):
 					enemiesInRange[i].DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
-				enemiesInRange[i].enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
 				damagedEnemies.push_back(enemiesInRange[i])
 
 func DamageOverTime(delta):

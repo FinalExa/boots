@@ -7,6 +7,6 @@ script = ExtResource("1_oebwv")
 iceDamage = 10.0
 powerUpFaction = 2
 hasEffect = true
-effect = "res://PowerUps/Ice/SpawnedObjects/ice_thorn.tscn"
+effect = "res://PowerUps/Ice/SpawnedObjects/ice_thorns.tscn"
 effectDamage = 12.5
 effectDuration = 10.0

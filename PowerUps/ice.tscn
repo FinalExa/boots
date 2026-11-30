@@ -13,11 +13,12 @@
 [ext_resource type="PackedScene" uid="uid://cvvh0rw0wiaag" path="res://PowerUps/Ice/timer_passive_ice.tscn" id="9_04w4h"]
 [ext_resource type="PackedScene" uid="uid://c5je7ea5e58y6" path="res://PowerUps/Ice/ability2_ice.tscn" id="11_1nhxt"]
 
-[node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps")]
+[node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
 script = ExtResource("1_m3uem")
 powerUpFaction = 2
 powerUps = [NodePath("ContactIce"), NodePath("ContactIceTier2"), NodePath("SpeedChargeIce"), NodePath("AuraIce"), NodePath("ShootIce"), NodePath("Ability1Ice"), NodePath("Ability2Ice"), NodePath("TrailIce"), NodePath("DamagePassiveIce"), NodePath("AreaPassiveIce"), NodePath("TimerPassiveIce")]
 bannedPowerUps = [NodePath("ContactIceTier2")]
+forceAtStart = [NodePath("ContactIceTier2")]
 
 [node name="ContactIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("2_khm3b")]
 nextPowerUp = NodePath("../ContactIceTier2")

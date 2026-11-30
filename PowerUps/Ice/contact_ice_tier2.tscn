@@ -12,7 +12,7 @@ clashSpawners1 = [NodePath("SpawnerClash1")]
 clashSpawners2 = [NodePath("SpawnerClash2")]
 clashSpawners3 = [NodePath("SpawnerClash3")]
 powerUpName = "Enhanced Contact Ice"
-powerUpDescription = "Deals damage to the enemy and freezes it."
+powerUpDescription = "Deals damage to the enemy and spawns super thorns around it."
 powerUpFaction = 2
 
 [node name="SpawnerDirect1" type="Node2D" parent="."]
