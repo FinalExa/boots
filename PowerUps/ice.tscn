@@ -19,12 +19,11 @@
 [ext_resource type="PackedScene" uid="uid://huf1liyvism0" path="res://PowerUps/Ice/trail_ice_tier2.tscn" id="11_sh6ju"]
 [ext_resource type="PackedScene" uid="uid://fluhyjg74lmd" path="res://PowerUps/Ice/ability2_ice_tier2.tscn" id="12_2p142"]
 
-[node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
+[node name="Ice" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps")]
 script = ExtResource("1_m3uem")
 powerUpFaction = 2
 powerUps = [NodePath("ContactIce"), NodePath("ContactIceTier2"), NodePath("SpeedChargeIce"), NodePath("SpeedChargeIceTier2"), NodePath("AuraIce"), NodePath("AuraIceTier2"), NodePath("ShootIce"), NodePath("ShootIceTier2"), NodePath("Ability1Ice"), NodePath("Ability1IceTier2"), NodePath("Ability2Ice"), NodePath("Ability2IceTier2"), NodePath("TrailIce"), NodePath("DamagePassiveIce"), NodePath("AreaPassiveIce"), NodePath("TimerPassiveIce"), NodePath("TrailIceTier2")]
 bannedPowerUps = [NodePath("ContactIceTier2"), NodePath("ShootIceTier2"), NodePath("Ability1IceTier2"), NodePath("Ability2IceTier2"), NodePath("AuraIceTier2"), NodePath("SpeedChargeIceTier2"), NodePath("TrailIceTier2")]
-forceAtStart = [NodePath("TrailIceTier2")]
 
 [node name="ContactIce" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("2_khm3b")]
 nextPowerUp = NodePath("../ContactIceTier2")

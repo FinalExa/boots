@@ -1,7 +1,39 @@
-[gd_scene load_steps=3 format=3 uid="uid://y1tyx8ap1e4c"]
+[gd_scene load_steps=7 format=3 uid="uid://y1tyx8ap1e4c"]
 
 [ext_resource type="Script" path="res://Player/Scripts/PlayerHitboxData.gd" id="1_ekgv8"]
 [ext_resource type="Texture2D" uid="uid://dia6p3usfmcny" path="res://Player/Sprites/speedHitbox1.png" id="2_mfcri"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uiuqv"]
+atlas = ExtResource("2_mfcri")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3opmn"]
+atlas = ExtResource("2_mfcri")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3qe0"]
+atlas = ExtResource("2_mfcri")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_de2kl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uiuqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3opmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uiuqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3qe0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
 
 [node name="FirstSpeedHitbox" type="Area2D"]
 script = ExtResource("1_ekgv8")
@@ -19,9 +51,12 @@ impactTypeIndicator = "res://UI/impact_type_indicator.tscn"
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(-16, -32, 16, -32, 16, -40, 8, -64, -8, -64, -16, -40)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -48)
-texture = ExtResource("2_mfcri")
+sprite_frames = SubResource("SpriteFrames_de2kl")
+autoplay = "default"
+frame = 3
+frame_progress = 0.829706
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
