@@ -8,5 +8,5 @@ iceDamage = 15.0
 powerUpFaction = 2
 hasEffect = true
 effect = "res://PowerUps/Ice/SpawnedObjects/ice_slow.tscn"
-effectDamage = 2.0
+effectDamage = 20.0
 effectDuration = 10.0
