@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://ddjg6y7krodau"]
+[gd_scene load_steps=9 format=3 uid="uid://ddjg6y7krodau"]
 
 [ext_resource type="Script" path="res://MapObjectives/ObjectiveObjects/Scripts/TransportDestination.gd" id="1_odrqp"]
 [ext_resource type="Texture2D" uid="uid://uj4dkbw8a6gh" path="res://MapObjectives/Sprites/tower_objective.png" id="2_sydrn"]
@@ -12,6 +12,10 @@ radius = 160.0
 atlas = ExtResource("2_sydrn")
 region = Rect2(0, 0, 160, 272)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkuho"]
+atlas = ExtResource("2_sydrn")
+region = Rect2(160, 0, 160, 272)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_wsi78"]
 animations = [{
 "frames": [{
@@ -20,6 +24,14 @@ animations = [{
 }],
 "loop": false,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkuho")
+}],
+"loop": false,
+"name": &"destroyed",
 "speed": 5.0
 }]
 
@@ -31,19 +43,21 @@ captureArea = NodePath("CaptureArea")
 targetPointer = NodePath("TargetPointer")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-64, 48, -32, 64, 32, 64, 64, 48, 64, 0, 32, -16, -32, -16, -64, 0)
+polygon = PackedVector2Array(-64, 80, -32, 96, 32, 96, 64, 80, 64, 32, 32, 0, -32, 0, -64, 32)
 
 [node name="Area2D" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_ygx61")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -72)
+position = Vector2(0, -40)
 sprite_frames = SubResource("SpriteFrames_wsi78")
 autoplay = "default"
 
 [node name="CaptureArea" parent="." node_paths=PackedStringArray("transportDestination") instance=ExtResource("3_wamte")]
+visible = false
 transportDestination = NodePath("..")
 
 [node name="TargetPointer" parent="." node_paths=PackedStringArray("baseObjectRef") instance=ExtResource("4_uxhe0")]

@@ -11,7 +11,7 @@ var completed: bool
 
 func SetCompleted():
 	completed = true
-	spriteRef.hide()
+	spriteRef.play("destroyed")
 	mapObjective.call_deferred("SetDestinationCompleted", self)
 	targetPointer.Deactivate()
 

@@ -36,6 +36,7 @@ animations = [{
 }]
 
 [node name="SecondSpeedHitbox" type="Area2D"]
+y_sort_enabled = true
 script = ExtResource("1_4ielu")
 playerHitboxType = 1
 clashGroupName = "ClashArea"

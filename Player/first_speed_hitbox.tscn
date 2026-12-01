@@ -36,6 +36,7 @@ animations = [{
 }]
 
 [node name="FirstSpeedHitbox" type="Area2D"]
+y_sort_enabled = true
 script = ExtResource("1_ekgv8")
 clashGroupName = "ClashArea"
 damage = 30.0

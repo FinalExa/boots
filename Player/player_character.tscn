@@ -225,11 +225,12 @@ stream = ExtResource("4_ce281")
 volume_db = -20.0
 
 [node name="PlayerSprite" parent="." node_paths=PackedStringArray("playerMovements", "playerSpeedThresholds") instance=ExtResource("4_oxbc4")]
+position = Vector2(0, -24)
 playerMovements = NodePath("../PlayerMovements")
 playerSpeedThresholds = NodePath("../PlayerRotator/PlayerSpeedThresholds")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 24)
+position = Vector2(0, 16)
 shape = SubResource("CircleShape2D_upbqd")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -271,12 +272,14 @@ distanceDifferenceToleranceMinSpeed = 300.0
 decelerationForDistanceDifference = 1500.0
 
 [node name="PlayerRotator" type="Node2D" parent="." node_paths=PackedStringArray("playerBody", "playerMovements")]
+y_sort_enabled = true
 script = ExtResource("4_mluyg")
 playerBody = NodePath("..")
 playerMovements = NodePath("../PlayerMovements")
 offsetDegrees = 90
 
 [node name="PlayerSpeedThresholds" type="Node2D" parent="PlayerRotator" node_paths=PackedStringArray("playerMovements", "thresholdHitboxes")]
+y_sort_enabled = true
 script = ExtResource("4_33erx")
 playerMovements = NodePath("../../PlayerMovements")
 speedThresholds = Array[float]([500.0, 1000.0, 1700.0, 2000.0])
@@ -384,35 +387,36 @@ script = ExtResource("23_3xtsy")
 texture = ExtResource("5_s1pth")
 
 [node name="PlayerCollisionDetects" type="Node2D" parent="."]
+position = Vector2(0, 16)
 
 [node name="PlayerCollisionDetect1" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(0, 8)
+position = Vector2(0, -16)
 
 [node name="PlayerCollisionDetect2" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(0, 40)
+position = Vector2(0, 16)
 
 [node name="PlayerCollisionDetect3" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(16, 24)
+position = Vector2(16, 0)
 rotation = 1.5708
 
 [node name="PlayerCollisionDetect4" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(-16, 24)
+position = Vector2(-16, 0)
 rotation = 1.5708
 
 [node name="PlayerCollisionDetect5" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(11, 13)
+position = Vector2(11, -11)
 rotation = 0.785398
 
 [node name="PlayerCollisionDetect6" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(11, 35)
+position = Vector2(11, 11)
 rotation = -0.785398
 
 [node name="PlayerCollisionDetect7" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(-11, 35)
+position = Vector2(-11, 11)
 rotation = 0.785398
 
 [node name="PlayerCollisionDetect8" parent="PlayerCollisionDetects" instance=ExtResource("23_m5vn1")]
-position = Vector2(-11, 13)
+position = Vector2(-11, -11)
 rotation = -0.785398
 
 [node name="PlayerUI" type="Control" parent="."]
