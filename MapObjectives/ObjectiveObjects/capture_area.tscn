@@ -34,9 +34,9 @@ texture = ExtResource("2_gxakw")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="."]
 offset_left = -64.0
-offset_top = -64.0
+offset_top = -232.0
 offset_right = 64.0
-offset_bottom = -24.0
+offset_bottom = -192.0
 texture_under = ExtResource("3_pl80n")
 texture_over = ExtResource("4_k2u70")
 texture_progress = ExtResource("5_pyiq1")

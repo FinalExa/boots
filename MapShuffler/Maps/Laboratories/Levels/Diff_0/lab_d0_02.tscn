@@ -66,8 +66,10 @@ position = Vector2(-2112, 0)
 position = Vector2(-3616, -4032)
 
 [node name="Enemies" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="EnemySpawner" type="Node2D" parent="Enemies" node_paths=PackedStringArray("objectSpawnLocations")]
+y_sort_enabled = true
 script = ExtResource("6_mpf0r")
 objectPaths = Array[String](["res://Enemies/enemy.tscn", "res://Enemies/enemy_machinegun.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy_spinner.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy.tscn", "res://Enemies/enemy_spinner.tscn", "res://Enemies/enemy_spinner.tscn"])
 objectSpawnLocations = [NodePath("1"), NodePath("2"), NodePath("3"), NodePath("4"), NodePath("5"), NodePath("6"), NodePath("7"), NodePath("8"), NodePath("9"), NodePath("10"), NodePath("11"), NodePath("12")]
@@ -164,6 +166,7 @@ position = Vector2(256, -1792)
 position = Vector2(-256, -896)
 
 [node name="Doors" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Door" parent="Doors" node_paths=PackedStringArray("rewardTypeSprites") instance=ExtResource("5_pecg4")]
 position = Vector2(-3648, -4320)

@@ -1,41 +1,45 @@
 [gd_scene load_steps=8 format=3 uid="uid://ddjg6y7krodau"]
 
 [ext_resource type="Script" path="res://MapObjectives/ObjectiveObjects/Scripts/TransportDestination.gd" id="1_odrqp"]
-[ext_resource type="Texture2D" uid="uid://dm250tr37my7e" path="res://Tiles/Sprites/boots_tileset.png" id="2_6nvem"]
+[ext_resource type="Texture2D" uid="uid://uj4dkbw8a6gh" path="res://MapObjectives/Sprites/tower_objective.png" id="2_sydrn"]
 [ext_resource type="PackedScene" uid="uid://jex0wgah5kno" path="res://MapObjectives/ObjectiveObjects/capture_area.tscn" id="3_wamte"]
 [ext_resource type="PackedScene" uid="uid://3ms2pcxo1p7d" path="res://MapObjectives/target_pointer.tscn" id="4_uxhe0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ygx61"]
-radius = 64.4981
+radius = 160.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nkn1q"]
-atlas = ExtResource("2_6nvem")
-region = Rect2(320, 0, 128, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6bi1"]
+atlas = ExtResource("2_sydrn")
+region = Rect2(0, 0, 160, 272)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wsi78"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nkn1q")
+"texture": SubResource("AtlasTexture_h6bi1")
 }],
 "loop": false,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="TransportDestination" type="Node2D" node_paths=PackedStringArray("spriteRef", "captureArea", "targetPointer")]
+[node name="TransportDestination" type="StaticBody2D" node_paths=PackedStringArray("spriteRef", "captureArea", "targetPointer")]
+y_sort_enabled = true
 script = ExtResource("1_odrqp")
-spriteRef = NodePath("Sprite2D")
+spriteRef = NodePath("AnimatedSprite2D")
 captureArea = NodePath("CaptureArea")
 targetPointer = NodePath("TargetPointer")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-64, 48, -32, 64, 32, 64, 64, 48, 64, 0, 32, -16, -32, -16, -64, 0)
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_ygx61")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
-modulate = Color(1, 0, 0, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -72)
 sprite_frames = SubResource("SpriteFrames_wsi78")
 autoplay = "default"
 
@@ -43,7 +47,7 @@ autoplay = "default"
 transportDestination = NodePath("..")
 
 [node name="TargetPointer" parent="." node_paths=PackedStringArray("baseObjectRef") instance=ExtResource("4_uxhe0")]
-position = Vector2(0, -96)
+position = Vector2(0, -264)
 baseObjectRef = NodePath("..")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

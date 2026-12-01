@@ -1,5 +1,5 @@
 class_name TransportDestination
-extends Node2D
+extends StaticBody2D
 
 @export var spriteRef: AnimatedSprite2D
 @export var captureArea: CaptureArea

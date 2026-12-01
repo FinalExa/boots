@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://w355ff52l2m8" path="res://MapShuffler/scene_selector.tscn" id="7_kja8i"]
 
 [node name="ActiveLevel" type="Node2D" node_paths=PackedStringArray("frameMaster", "sceneSelector", "levelData")]
+y_sort_enabled = true
 script = ExtResource("1_cl6lx")
 frameMaster = NodePath("FrameMaster")
 sceneSelector = NodePath("SceneSelector")
@@ -40,6 +41,7 @@ playerCharacter = NodePath("../PlayerCharacter")
 playerCharacter = NodePath("../PlayerCharacter")
 
 [node name="SceneSelector" parent="." node_paths=PackedStringArray("playerRef", "rewardSpawn", "mapProgressionSelector") instance=ExtResource("7_kja8i")]
+y_sort_enabled = true
 playerRef = NodePath("../PlayerCharacter")
 rewardSpawn = NodePath("../RewardSpawn")
 mapProgressionSelector = NodePath("../MapProgressionSelector")
