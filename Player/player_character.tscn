@@ -607,6 +607,7 @@ playerRef = NodePath("../..")
 [connection signal="hitDirect" from="PlayerRotator/PlayerSpeedThresholds/SecondSpeedHitbox" to="PlayerRotator/PowerUpManager" method="HitDirect"]
 [connection signal="hitClash" from="PlayerRotator/PlayerSpeedThresholds/ThirdSpeedHitbox" to="PlayerRotator/PowerUpManager" method="HitClash"]
 [connection signal="hitDirect" from="PlayerRotator/PlayerSpeedThresholds/ThirdSpeedHitbox" to="PlayerRotator/PowerUpManager" method="HitDirect"]
+[connection signal="passive_launched" from="PlayerRotator/PlayerPassive" to="PlayerRotator/PowerUpManager" method="OnPlayerPassiveActivation"]
 [connection signal="ability1Used" from="PlayerRotator/PlayerAbilities" to="PlayerRotator/PowerUpManager" method="Ability1Used"]
 [connection signal="ability2Used" from="PlayerRotator/PlayerAbilities" to="PlayerRotator/PowerUpManager" method="Ability2Used"]
 [connection signal="enemyHit" from="PlayerAim/PlayerShooting" to="PlayerRotator/PowerUpManager" method="ShotTarget"]

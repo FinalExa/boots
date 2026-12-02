@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://bc8a2xcoftll4"]
+
+[ext_resource type="Script" path="res://PowerUps/Bomb/SpawnedObjects/Scripts/Bomb.gd" id="1_16xhu"]
+[ext_resource type="Texture2D" uid="uid://ca1rrk75e8jce" path="res://PowerUps/Bomb/Sprites/bomb.png" id="2_r38qy"]
+[ext_resource type="Texture2D" uid="uid://dkvcbpqsrixtp" path="res://PowerUps/Bomb/Sprites/explosion.png" id="3_phpkk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_836y0"]
+radius = 96.0
+
+[node name="BombOnPlayerPassive1T2" type="Node2D" node_paths=PackedStringArray("explosionCollider", "bombSprite", "explosionSprite")]
+script = ExtResource("1_16xhu")
+explosionCooldown = 5.0
+explosionDuration = 0.1
+explosionDamage = 10.0
+explosionCollider = NodePath("ExplosionArea/CollisionShape2D")
+bombSprite = NodePath("BombSprite")
+explosionSprite = NodePath("ExplosionSprite")
+explodeWhenOneEnemyIsInRange = true
+effect = "res://PowerUps/Bomb/SpawnedObjects/bomb_shred.tscn"
+effectDamage = 10.0
+effectDuration = 10.0
+
+[node name="BombSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_r38qy")
+
+[node name="ExplosionSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.509804)
+position = Vector2(3.8147e-06, -9.53674e-06)
+scale = Vector2(5.05263, 5.64706)
+texture = ExtResource("3_phpkk")
+
+[node name="ExplosionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea"]
+shape = SubResource("CircleShape2D_836y0")
+
+[connection signal="body_entered" from="ExplosionArea" to="." method="_on_explosion_area_body_entered"]
+[connection signal="body_exited" from="ExplosionArea" to="." method="_on_explosion_area_body_exited"]

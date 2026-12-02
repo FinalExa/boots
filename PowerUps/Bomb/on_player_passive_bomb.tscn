@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2aqqr5s1t8fk"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpOnPlayerPassive.gd" id="1_40wvk"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_rdqnt"]
+
+[node name="OnPlayerPassiveBomb" type="Node2D" node_paths=PackedStringArray("onPlayerPassiveSpawners1", "onPlayerPassiveSpawners2", "onPlayerPassiveSpawners3")]
+script = ExtResource("1_40wvk")
+onPlayerPassiveSpawners1 = [NodePath("1/ObjectSpawner1"), NodePath("1/ObjectSpawner2"), NodePath("1/ObjectSpawner3"), NodePath("1/ObjectSpawner4")]
+onPlayerPassiveSpawners2 = [NodePath("2/ObjectSpawner1"), NodePath("2/ObjectSpawner2"), NodePath("2/ObjectSpawner3"), NodePath("2/ObjectSpawner4")]
+onPlayerPassiveSpawners3 = [NodePath("3/ObjectSpawner1"), NodePath("3/ObjectSpawner2"), NodePath("3/ObjectSpawner3"), NodePath("3/ObjectSpawner4")]
+powerUpName = "On Player Passive Bomb"
+powerUpDescription = "When the character passive activates, creates a cluster of bombs around the player."
+
+[node name="1" type="Node2D" parent="."]
+
+[node name="ObjectSpawner1" type="Node2D" parent="1"]
+position = Vector2(0, -128)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_1.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="1"]
+position = Vector2(128, 0)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_1.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="1"]
+position = Vector2(0, 128)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_1.tscn"
+
+[node name="ObjectSpawner4" type="Node2D" parent="1"]
+position = Vector2(-128, 0)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_1.tscn"
+
+[node name="2" type="Node2D" parent="."]
+
+[node name="ObjectSpawner1" type="Node2D" parent="2"]
+position = Vector2(0, -128)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="2"]
+position = Vector2(128, 0)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="2"]
+position = Vector2(0, 128)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_2.tscn"
+
+[node name="ObjectSpawner4" type="Node2D" parent="2"]
+position = Vector2(-128, 0)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_2.tscn"
+
+[node name="3" type="Node2D" parent="."]
+
+[node name="ObjectSpawner1" type="Node2D" parent="3"]
+position = Vector2(0, -128)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_3.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="3"]
+position = Vector2(128, 0)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_3.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="3"]
+position = Vector2(0, 128)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_3.tscn"
+
+[node name="ObjectSpawner4" type="Node2D" parent="3"]
+position = Vector2(-128, 0)
+script = ExtResource("2_rdqnt")
+objectPath = "res://PowerUps/Bomb/SpawnedObjects/OnPlayerPassive/bomb_on_player_passive_3.tscn"

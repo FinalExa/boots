@@ -16,6 +16,7 @@ var trailPowerUp: PowerUpTrail
 var ability1PowerUp: PowerUp
 var ability2PowerUp: PowerUp
 var auraPowerUp: PowerUpAura
+var onPlayerPassivePowerUp: OnPlayerPassivePowerUp
 var powerUpPassives: Array[PowerUp]
 var lastDownIndex: int
 var lastUpIndex: int
@@ -54,9 +55,12 @@ func AssignPowerUp(powerUp: PowerUp):
 		ReplaceOldPowerUp(ability2PowerUp, powerUp)
 		ability2PowerUp = powerUp
 	if (powerUp is PowerUpAura):
-		powerUp.Clear()
 		ReplaceOldPowerUp(auraPowerUp, powerUp)
 		auraPowerUp = powerUp
+		return
+	if (powerUp is OnPlayerPassivePowerUp):
+		ReplaceOldPowerUp(onPlayerPassivePowerUp, powerUp)
+		onPlayerPassivePowerUp = powerUp
 	if (powerUp is PassivePowerUp):
 		powerUpPassives.push_back(powerUp)
 		AddPassiveData(powerUp)
@@ -88,6 +92,9 @@ func RemovePowerUp(powerUp: PowerUp, keepBanned: bool):
 	if (powerUp == auraPowerUp):
 		auraPowerUp = null
 		return
+	if (powerUp == onPlayerPassivePowerUp):
+		onPlayerPassivePowerUp = null
+		return
 	if (powerUpPassives.has(powerUp)):
 		powerUpPassives.erase(powerUp)
 		RemovePassiveData(powerUp)
@@ -100,7 +107,8 @@ func PlayerHasAnyBasePowerUpOfFaction(faction: PowerUp.PowerUpFaction):
 	FactionCheck(speedChargePowerUp, faction) ||
 	FactionCheck(ability1PowerUp, faction) ||
 	FactionCheck(ability2PowerUp, faction) ||
-	FactionCheck(auraPowerUp, faction)):
+	FactionCheck(auraPowerUp, faction) ||
+	FactionCheck(onPlayerPassivePowerUp, faction)):
 		return true
 	return false
 
@@ -138,6 +146,10 @@ func Ability2Used():
 func ShotTarget(enemyRef: EnemyController):
 	if (enemyRef != null && shootPowerUp != null):
 		shootPowerUp.EffectOnShotTarget(enemyRef, playerSpeedThresholds.speedIndex)
+
+func OnPlayerPassiveActivation():
+	if (onPlayerPassivePowerUp != null):
+		onPlayerPassivePowerUp.OnPlayerPassiveActivated(playerSpeedThresholds.speedIndex)
 
 func AddPassiveData(passive: PassivePowerUp):
 	for i in powerUpPassiveDataBlocks.size():
