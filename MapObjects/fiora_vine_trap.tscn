@@ -60,6 +60,7 @@ passiveNegativeEffect = NodePath("DamageNegativeEffect")
 shape = SubResource("RectangleShape2D_ooy5p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = -1
 sprite_frames = SubResource("SpriteFrames_swh3t")
 autoplay = "default"
 
