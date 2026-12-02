@@ -46,7 +46,6 @@ targetPointer = NodePath("TargetPointer")
 polygon = PackedVector2Array(-64, 80, -32, 96, 32, 96, 64, 80, 64, 32, 32, 0, -32, 0, -64, 32)
 
 [node name="Area2D" type="Area2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_ygx61")
@@ -57,7 +56,6 @@ sprite_frames = SubResource("SpriteFrames_wsi78")
 autoplay = "default"
 
 [node name="CaptureArea" parent="." node_paths=PackedStringArray("transportDestination") instance=ExtResource("3_wamte")]
-visible = false
 transportDestination = NodePath("..")
 
 [node name="TargetPointer" parent="." node_paths=PackedStringArray("baseObjectRef") instance=ExtResource("4_uxhe0")]
