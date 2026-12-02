@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2xw5y85oojkr"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpOnPlayerPassive.gd" id="1_il7rv"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_w2x75"]
+
+[node name="OnPlayerPassiveIce" type="Node2D" node_paths=PackedStringArray("onPlayerPassiveSpawners1", "onPlayerPassiveSpawners2", "onPlayerPassiveSpawners3")]
+script = ExtResource("1_il7rv")
+onPlayerPassiveSpawners1 = [NodePath("ObjectSpawner1")]
+onPlayerPassiveSpawners2 = [NodePath("ObjectSpawner2")]
+onPlayerPassiveSpawners3 = [NodePath("ObjectSpawner3")]
+powerUpName = "On Player Passive Ice"
+powerUpDescription = "When your passive activates, creates a slowing snowstorm."
+powerUpFaction = 2
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_w2x75")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/OnPlayerPassive/ice_on_player_passive_1.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_w2x75")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/OnPlayerPassive/ice_on_player_passive_2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_w2x75")
+objectPath = "res://PowerUps/Ice/SpawnedObjects/OnPlayerPassive/ice_on_player_passive_3.tscn"
