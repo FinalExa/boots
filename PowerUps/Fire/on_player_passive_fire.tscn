@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://clht37xb1p5n6"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpOnPlayerPassive.gd" id="1_p7o5m"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_gitq6"]
+
+[node name="OnPlayerPassiveFire" type="Node2D" node_paths=PackedStringArray("onPlayerPassiveSpawners1", "onPlayerPassiveSpawners2", "onPlayerPassiveSpawners3")]
+script = ExtResource("1_p7o5m")
+onPlayerPassiveSpawners1 = [NodePath("ObjectSpawner1")]
+onPlayerPassiveSpawners2 = [NodePath("ObjectSpawner2")]
+onPlayerPassiveSpawners3 = [NodePath("ObjectSpawner3")]
+powerUpName = "On Player Passive Fire"
+powerUpDescription = "Releases a firestorm when the player passive activates."
+powerUpFaction = 1
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_gitq6")
+objectPath = "res://PowerUps/Fire/SpawnedObjects/OnPlayerPassive/fire_on_player_passive_1.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_gitq6")
+objectPath = "res://PowerUps/Fire/SpawnedObjects/OnPlayerPassive/fire_on_player_passive_2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_gitq6")
+objectPath = "res://PowerUps/Fire/SpawnedObjects/OnPlayerPassive/fire_on_player_passive_3.tscn"

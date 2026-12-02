@@ -20,11 +20,10 @@
 [ext_resource type="PackedScene" uid="uid://b2aqqr5s1t8fk" path="res://PowerUps/Bomb/on_player_passive_bomb.tscn" id="18_ybl3x"]
 [ext_resource type="PackedScene" uid="uid://d3ir637yfur2t" path="res://PowerUps/Bomb/on_player_passive_bomb_tier2.tscn" id="19_cry8p"]
 
-[node name="Bomb" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
+[node name="Bomb" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps")]
 script = ExtResource("1_305qo")
 powerUps = [NodePath("ContactBomb"), NodePath("ContactBombTier2"), NodePath("SpeedChargeBomb"), NodePath("SpeedChargeBombTier2"), NodePath("TrailBomb"), NodePath("TrailBombTier2"), NodePath("ShootBomb"), NodePath("ShootBombTier2"), NodePath("AuraBomb"), NodePath("AuraBombTier2"), NodePath("Ability1Bomb"), NodePath("Ability1BombTier2"), NodePath("Ability2Bomb"), NodePath("Ability2BombTier2"), NodePath("OnPlayerPassiveBomb"), NodePath("OnPlayerPassiveBombTier2"), NodePath("DamagePassiveBomb"), NodePath("AreaPassiveBomb")]
 bannedPowerUps = [NodePath("AuraBombTier2"), NodePath("ContactBombTier2"), NodePath("SpeedChargeBombTier2"), NodePath("TrailBombTier2"), NodePath("ShootBombTier2"), NodePath("Ability1BombTier2"), NodePath("Ability2BombTier2"), NodePath("OnPlayerPassiveBombTier2")]
-forceAtStart = [NodePath("OnPlayerPassiveBombTier2")]
 
 [node name="ContactBomb" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("3_l1h70")]
 nextPowerUp = NodePath("../ContactBombTier2")
@@ -68,9 +67,11 @@ nextPowerUp = NodePath("../Ability2BombTier2")
 [node name="Ability2BombTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("17_alpgl")]
 previousPowerUp = NodePath("../Ability2Bomb")
 
-[node name="OnPlayerPassiveBomb" parent="." instance=ExtResource("18_ybl3x")]
+[node name="OnPlayerPassiveBomb" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("18_ybl3x")]
+nextPowerUp = NodePath("../OnPlayerPassiveBombTier2")
 
-[node name="OnPlayerPassiveBombTier2" parent="." instance=ExtResource("19_cry8p")]
+[node name="OnPlayerPassiveBombTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("19_cry8p")]
+previousPowerUp = NodePath("../OnPlayerPassiveBomb")
 
 [node name="AreaPassiveBomb" parent="." instance=ExtResource("2_ki27m")]
 
