@@ -8,17 +8,17 @@ extends PowerUpObject
 @export var collisionShape: CollisionShape2D
 @export var sprite: Sprite2D
 
-var collisionShapeScale: Vector2
-var spriteScale: Vector2
-
 var durationTimer: float
 var enemiesInRange: Array[EnemyController]
 var damagedEnemies: Array[EnemyController]
+
 var currentDamage: float
 var currentDamageOverTime: float
 var currentDuration: float
 var currentEffectDamage: float
 var currentEffectDuration: float
+var collisionShapeScale: Vector2
+var spriteScale: Vector2
 
 func _process(delta):
 	DoDamageAndEffects()
@@ -63,7 +63,7 @@ func DoDamageAndEffects():
 				damagedEnemies.push_back(enemiesInRange[i])
 
 func DamageOverTime(delta):
-	if (iceDamageOverTime > 0):
+	if (currentDamageOverTime > 0):
 		if (ref != null && ref is EnemyController):
 			ref.DealTrueDamage(currentDamageOverTime * delta, 0, Vector2.ZERO, 0, self)
 		if (enemiesInRange.size() > 0):
