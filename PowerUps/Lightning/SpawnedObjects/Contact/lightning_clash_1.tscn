@@ -4,3 +4,9 @@
 
 [node name="LightningClash1" type="Node2D"]
 script = ExtResource("1_gue42")
+lightningDamage = 5.0
+powerUpFaction = 3
+hasEffect = true
+effect = "res://PowerUps/Lightning/SpawnedObjects/lightning_strike.tscn"
+effectDamage = 10.0
+effectDuration = 2.5

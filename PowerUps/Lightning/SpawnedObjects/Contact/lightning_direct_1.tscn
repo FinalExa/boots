@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://ca0qoup28pu5u"]
+
+[ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/Lightning.gd" id="1_ryvn4"]
+
+[node name="LightningDirect1" type="Node2D"]
+script = ExtResource("1_ryvn4")
+lightningDamage = 10.0
+powerUpFaction = 3
+hasEffect = true
+effect = "res://PowerUps/Lightning/SpawnedObjects/lightning_strike.tscn"
+effectDamage = 10.0
+effectDuration = 2.5

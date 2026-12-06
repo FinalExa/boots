@@ -34,12 +34,11 @@ enum ConditionalType
 
 func _process(delta):
 	EffectOverTimeTimer(delta)
+	ProcessOperations(delta)
 
 func Initialize(enemy: EnemyController):
 	ref = enemy
 	timer = duration
-	if (frequencyType == Frequency.INTERVAL):
-		intervalTimer = intervalDuration
 	initialized = true
 	ReadyOperations()
 
@@ -53,7 +52,7 @@ func EffectOverTimeTimer(delta):
 					ExecuteEffect(delta)
 					doneStart = true
 					return
-				if (frequencyType == Frequency.INTERVAL):
+				if (frequencyType == Frequency.INTERVAL && intervalDuration > 0):
 					if (intervalTimer > 0):
 						intervalTimer -= delta
 						return
@@ -78,6 +77,9 @@ func ExtraTimers(_delta):
 	pass
 
 func ReadyOperations():
+	pass
+
+func ProcessOperations(delta):
 	pass
 
 func ExecuteEffect(_delta):

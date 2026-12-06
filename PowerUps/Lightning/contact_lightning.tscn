@@ -17,18 +17,24 @@ powerUpFaction = 3
 
 [node name="ClashSpawner1" type="Node2D" parent="."]
 script = ExtResource("2_xer1f")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_clash_1.tscn"
 
 [node name="ClashSpawner2" type="Node2D" parent="."]
 script = ExtResource("2_xer1f")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_clash_2.tscn"
 
 [node name="ClashSpawner3" type="Node2D" parent="."]
 script = ExtResource("2_xer1f")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_clash_3.tscn"
 
 [node name="DirectSpawner1" type="Node2D" parent="."]
 script = ExtResource("2_xer1f")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_direct_1.tscn"
 
 [node name="DirectSpawner2" type="Node2D" parent="."]
 script = ExtResource("2_xer1f")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_direct_2.tscn"
 
 [node name="DirectSpawner3" type="Node2D" parent="."]
 script = ExtResource("2_xer1f")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_direct_3.tscn"
