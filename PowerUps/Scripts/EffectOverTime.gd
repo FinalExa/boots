@@ -79,7 +79,7 @@ func ExtraTimers(_delta):
 func ReadyOperations():
 	pass
 
-func ProcessOperations(delta):
+func ProcessOperations(_delta):
 	pass
 
 func ExecuteEffect(_delta):

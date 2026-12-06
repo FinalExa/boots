@@ -1,12 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://kwkdgii8fb3u"]
+[gd_scene load_steps=4 format=3 uid="uid://kwkdgii8fb3u"]
 
 [ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpContainer.gd" id="1_s6f1c"]
 [ext_resource type="PackedScene" uid="uid://cp80xx8vaxdw8" path="res://PowerUps/Lightning/contact_lightning.tscn" id="2_hgnu0"]
+[ext_resource type="PackedScene" uid="uid://qni365sb8fk4" path="res://PowerUps/Lightning/shoot_lightning.tscn" id="3_vttfb"]
 
 [node name="Lightning" type="Node2D" node_paths=PackedStringArray("powerUps", "forceAtStart")]
 script = ExtResource("1_s6f1c")
 powerUpFaction = 3
-powerUps = [NodePath("ContactLightning")]
-forceAtStart = [NodePath("ContactLightning")]
+powerUps = [NodePath("ContactLightning"), NodePath("ShootLightning")]
+forceAtStart = [NodePath("ShootLightning")]
 
 [node name="ContactLightning" parent="." instance=ExtResource("2_hgnu0")]
+
+[node name="ShootLightning" parent="." instance=ExtResource("3_vttfb")]

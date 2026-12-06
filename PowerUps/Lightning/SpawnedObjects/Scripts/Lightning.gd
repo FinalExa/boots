@@ -49,17 +49,23 @@ func IncreaseStats(dataBlock: PowerUpPassiveDataBlock):
 
 func DoDamageAndEffects():
 	if (ref != null && ref is EnemyController && !damagedEnemies.has(ref)):
-		ref.enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
+		SetEffect(ref)
 		if (currentDamage > 0):
 			ref.DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
 		damagedEnemies.push_back(ref)
 	if (enemiesInRange.size() > 0):
 		for i in enemiesInRange.size():
 			if (enemiesInRange[i] != null && !damagedEnemies.has(enemiesInRange[i])):
-				enemiesInRange[i].enemyEffects.SetEffectOverTime(SpawnEffectOverTime(currentEffectDamage, currentEffectDuration))
+				SetEffect(ref)
 				if (currentDamage > 0):
 					enemiesInRange[i].DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
 				damagedEnemies.push_back(enemiesInRange[i])
+
+func SetEffect(enemy: EnemyController):
+	var effectRef: EffectOverTime = SpawnEffectOverTime(currentEffectDamage, currentEffectDuration)
+	if (effectRef is LightningArc):
+		effectRef.SetArcCount(level)
+	enemy.enemyEffects.SetEffectOverTime(effectRef)
 
 func DamageOverTime(delta):
 	if (currentDamageOverTime > 0):

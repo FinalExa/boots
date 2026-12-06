@@ -13,6 +13,7 @@ extends Node2D
 @export var trueDamageCheck: bool
 var powerUpRef: PowerUp
 var ref: Node2D
+var level: int
 
 func _ready():
 	ReadyOperations()

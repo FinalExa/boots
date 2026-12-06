@@ -14,7 +14,7 @@ func ReadyOperations():
 func ProcessOperations(delta):
 	LightningStrikeVisibleTimer(delta)
 
-func ExecuteEffect(delta):
+func ExecuteEffect(_delta):
 	ref.DealTrueDamage(damage, 0, Vector2.ZERO, 0, self)
 	lightningStrikeSprite.show()
 	lightningStrikeVisibleTimer = lightningStrikeVisibleDuration

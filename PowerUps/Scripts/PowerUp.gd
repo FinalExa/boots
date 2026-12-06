@@ -56,6 +56,7 @@ func InitializePowerUpObject(powerUpObject: PowerUpObject):
 	powerUpObject.powerUpRef = self
 	powerUpObject.ApplyPowerUps(powerUpManager, passiveDataID)
 	powerUpObject.Finalize()
+	powerUpObject.level = playerRef.playerSpeedThresholds.speedIndex
 	return powerUpObject
 
 func LaunchSpawners(spawners: Array[ObjectSpawner]):
