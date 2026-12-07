@@ -62,10 +62,11 @@ func DoDamageAndEffects():
 				damagedEnemies.push_back(enemiesInRange[i])
 
 func SetEffect(enemy: EnemyController):
-	var effectRef: EffectOverTime = SpawnEffectOverTime(currentEffectDamage, currentEffectDuration)
-	if (effectRef is LightningArc):
-		effectRef.SetArcCount(level)
-	enemy.enemyEffects.SetEffectOverTime(effectRef)
+	if (hasEffect):
+		var effectRef: EffectOverTime = SpawnEffectOverTime(currentEffectDamage, currentEffectDuration)
+		if (effectRef is LightningArc):
+			effectRef.SetArcCount(level)
+		enemy.enemyEffects.SetEffectOverTime(effectRef)
 
 func DamageOverTime(delta):
 	if (currentDamageOverTime > 0):

@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxtp1akm3bu35"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpAbility.gd" id="1_70b06"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_xogpo"]
+
+[node name="Ability2Lightning" type="Node2D" node_paths=PackedStringArray("abilitySpawners1", "abilitySpawners2", "abilitySpawners3")]
+script = ExtResource("1_70b06")
+abilitySpawners1 = [NodePath("ObjectSpawner1")]
+abilitySpawners2 = [NodePath("ObjectSpawner2")]
+abilitySpawners3 = [NodePath("ObjectSpawner3")]
+secondAbilitySlot = true
+powerUpName = "Ability 2 Lightning"
+powerUpDescription = "Spawns a lightning beam in the current direction, the beam deals high damage over time."
+powerUpFaction = 3
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_xogpo")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Ability2/lightning_ability2_1.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_xogpo")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Ability2/lightning_ability2_2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_xogpo")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Ability2/lightning_ability2_3.tscn"
