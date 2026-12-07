@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://seaws3aqlqpo"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpSpeedCharge.gd" id="1_w54lc"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_fk22i"]
+
+[node name="SpeedChargeLightning" type="Node2D" node_paths=PackedStringArray("speedChargeSpawners1", "speedChargeSpawners2", "speedChargeSpawners3")]
+script = ExtResource("1_w54lc")
+speedChargeMaxValue = 10000.0
+speedChargeMaxStacks = 2
+speedChargeSpawners1 = [NodePath("ObjectSpawner1")]
+speedChargeSpawners2 = [NodePath("ObjectSpawner2")]
+speedChargeSpawners3 = [NodePath("ObjectSpawner3")]
+powerUpName = "Speed Charge Lightning"
+powerUpDescription = "Speed Charge releases a strong lightning strike, that afflicts hit enemies with the lightning strike cloud."
+powerUpFaction = 3
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_fk22i")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/SpeedCharge/lightning_speed_charge_1.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_fk22i")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/SpeedCharge/lightning_speed_charge_2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_fk22i")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/SpeedCharge/lightning_speed_charge_3.tscn"

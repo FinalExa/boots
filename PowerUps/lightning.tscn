@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://kwkdgii8fb3u"]
+[gd_scene load_steps=13 format=3 uid="uid://kwkdgii8fb3u"]
 
 [ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpContainer.gd" id="1_s6f1c"]
 [ext_resource type="PackedScene" uid="uid://cp80xx8vaxdw8" path="res://PowerUps/Lightning/contact_lightning.tscn" id="2_hgnu0"]
@@ -10,13 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://bisd5ajxv1l5s" path="res://PowerUps/Lightning/trail_lightning.tscn" id="8_iu6fy"]
 [ext_resource type="PackedScene" uid="uid://lrmwhfvacfqh" path="res://PowerUps/Lightning/area_passive_lightning.tscn" id="8_yo7ng"]
 [ext_resource type="PackedScene" uid="uid://bcmtdx5djtyit" path="res://PowerUps/Lightning/damage_passive_lightning.tscn" id="9_3umkh"]
+[ext_resource type="PackedScene" uid="uid://seaws3aqlqpo" path="res://PowerUps/Lightning/speed_charge_lightning.tscn" id="9_7xvf7"]
 [ext_resource type="PackedScene" uid="uid://bqpavmterp5l2" path="res://PowerUps/Lightning/timer_passive_lightning.tscn" id="10_x7obv"]
 
-[node name="Lightning" type="Node2D" node_paths=PackedStringArray("powerUps", "forceAtStart")]
+[node name="Lightning" type="Node2D" node_paths=PackedStringArray("powerUps")]
 script = ExtResource("1_s6f1c")
 powerUpFaction = 3
-powerUps = [NodePath("ContactLightning"), NodePath("ShootLightning"), NodePath("Ability1Lightning"), NodePath("Ability2Lightning"), NodePath("AuraLightning"), NodePath("OnPlayerPassiveLightning"), NodePath("AreaPassiveLightning"), NodePath("DamagePassiveLightning"), NodePath("TimerPassiveLightning"), NodePath("TrailLightning")]
-forceAtStart = [NodePath("TrailLightning")]
+powerUps = [NodePath("ContactLightning"), NodePath("ShootLightning"), NodePath("Ability1Lightning"), NodePath("Ability2Lightning"), NodePath("AuraLightning"), NodePath("OnPlayerPassiveLightning"), NodePath("AreaPassiveLightning"), NodePath("DamagePassiveLightning"), NodePath("TimerPassiveLightning"), NodePath("TrailLightning"), NodePath("SpeedChargeLightning")]
 
 [node name="ContactLightning" parent="." instance=ExtResource("2_hgnu0")]
 
@@ -31,6 +31,8 @@ forceAtStart = [NodePath("TrailLightning")]
 [node name="OnPlayerPassiveLightning" parent="." instance=ExtResource("7_26axk")]
 
 [node name="TrailLightning" parent="." instance=ExtResource("8_iu6fy")]
+
+[node name="SpeedChargeLightning" parent="." instance=ExtResource("9_7xvf7")]
 
 [node name="AreaPassiveLightning" parent="." instance=ExtResource("8_yo7ng")]
 
