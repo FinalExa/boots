@@ -11,6 +11,8 @@ extends Node2D
 @export var hasSpecialObject: bool
 @export var specialObject: String
 @export var trueDamageCheck: bool
+@export var spin: bool
+@export var spinSpeed: float
 var powerUpRef: PowerUp
 var ref: Node2D
 var level: int
@@ -18,7 +20,14 @@ var level: int
 func _ready():
 	ReadyOperations()
 
+func _process(delta):
+	Spin(delta)
+	ProcessOperations(delta)
+
 func ReadyOperations():
+	pass
+
+func ProcessOperations(_delta):
 	pass
 
 func ApplyPowerUps(powerUpManager: PowerUpManager, id: int):
@@ -68,3 +77,7 @@ func Finalize():
 
 func AlternativeOutcome():
 	pass
+
+func Spin(delta):
+	if (spin):
+		self.rotation_degrees += spinSpeed * delta

@@ -24,7 +24,7 @@ var currentSpriteSize: Vector2
 func ReadyOperations():
 	self.global_rotation = 0
 
-func _process(delta):
+func ProcessOperations(delta):
 	ApplyDOT()
 	ApplyAttachable()
 	DoDamage()

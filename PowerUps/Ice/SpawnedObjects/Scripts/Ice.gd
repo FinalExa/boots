@@ -20,7 +20,7 @@ var currentEffectDuration: float
 var collisionShapeScale: Vector2
 var spriteScale: Vector2
 
-func _process(delta):
+func ProcessOperations(delta):
 	DoDamageAndEffects()
 	DamageOverTime(delta)
 	DurationTimer(delta)

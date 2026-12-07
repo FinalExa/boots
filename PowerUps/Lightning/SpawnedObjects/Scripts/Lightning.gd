@@ -5,7 +5,9 @@ extends PowerUpObject
 @export var lightningDamageOverTime: float
 @export var duration: float
 @export var collisionShape: CollisionShape2D
+@export var collisionPolygon: CollisionPolygon2D
 @export var sprite: Sprite2D
+@export var sprites: Array[Sprite2D]
 
 var durationTimer: float
 var enemiesInRange: Array[EnemyController]
@@ -16,10 +18,11 @@ var currentDamageOverTime: float
 var currentDuration: float
 var currentEffectDamage: float
 var currentEffectDuration: float
-var collisionShapeScale: Vector2
+var collisionScale: Vector2
 var spriteScale: Vector2
+var spritesScale: Array[Vector2]
 
-func _process(delta):
+func ProcessOperations(delta):
 	DoDamageAndEffects()
 	DamageOverTime(delta)
 	DurationTimer(delta)
@@ -40,11 +43,18 @@ func IncreaseStats(dataBlock: PowerUpPassiveDataBlock):
 	currentEffectDamage = (effectDamage * (dataBlock.damageBonus / 100))
 	currentEffectDuration = (effectDuration * (dataBlock.timeBonus / 100))
 	if (collisionShape != null):
-		collisionShapeScale = (collisionShape.scale * (dataBlock.sizeBonus / 100))
-		collisionShape.scale = collisionShapeScale
+		collisionScale = (collisionShape.scale * (dataBlock.sizeBonus / 100))
+		collisionShape.scale = collisionScale
+	if (collisionPolygon != null):
+		collisionScale = (collisionPolygon.scale * (dataBlock.sizeBonus / 100))
+		collisionPolygon.scale = collisionScale
 	if (sprite != null):
 		spriteScale = (sprite.scale * (dataBlock.sizeBonus / 100))
 		sprite.scale =  spriteScale
+	if (sprites.size() > 0):
+		for i in sprites.size():
+			spritesScale.push_back(sprites[i].scale * (dataBlock.sizeBonus / 100))
+			sprites[i].scale = spritesScale[i]
 	durationTimer = currentDuration
 
 func DoDamageAndEffects():

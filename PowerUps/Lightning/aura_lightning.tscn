@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1qusmcwc38wm"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpAura.gd" id="1_abnwi"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_ynpni"]
+
+[node name="AuraLightning" type="Node2D" node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_abnwi")
+spawners = [NodePath("ObjectSpawner1"), NodePath("ObjectSpawner2"), NodePath("ObjectSpawner3")]
+delay = 0.35
+powerUpName = "Aura Lightning"
+powerUpDescription = "Emits shocks around you periodically that damage the enemies and afflict them with a stormcloud."
+powerUpFaction = 3
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_ynpni")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Aura/lightning_aura_1.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_ynpni")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Aura/lightning_aura_2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_ynpni")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Aura/lightning_aura_3.tscn"

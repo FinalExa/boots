@@ -26,7 +26,7 @@ func ReadyOperations():
 	explosionSprite.hide()
 	self.global_rotation = 0
 
-func _process(delta):
+func ProcessOperations(delta):
 	BombTimer(delta)
 
 func IncreaseStats(dataBlock: PowerUpPassiveDataBlock):
