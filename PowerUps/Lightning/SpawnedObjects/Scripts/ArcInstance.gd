@@ -22,7 +22,7 @@ func SetPoints(start: EnemyController, end: EnemyController):
 func Points():
 	if (ref != null && enemy != null):
 		global_position = (ref.global_position + enemy.global_position) / 2
-		scale = Vector2(1, (ref.global_position.distance_to(enemy.global_position)) / textureHeight)
+		region_rect.size.y = ref.global_position.distance_to(enemy.global_position)
 		look_at(enemy.global_position)
 		rotation_degrees += arcOffset
 		return

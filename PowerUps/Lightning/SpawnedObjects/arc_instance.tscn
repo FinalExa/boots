@@ -5,7 +5,10 @@
 
 [node name="ArcInstance" type="Sprite2D"]
 z_index = 1
+texture_repeat = 2
 texture = ExtResource("1_8cjgl")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
 script = ExtResource("2_smb03")
 lifeTime = 0.1
 arcOffset = 90.0
