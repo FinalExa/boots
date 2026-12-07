@@ -56,7 +56,7 @@ func DoDamageAndEffects():
 	if (enemiesInRange.size() > 0):
 		for i in enemiesInRange.size():
 			if (enemiesInRange[i] != null && !damagedEnemies.has(enemiesInRange[i])):
-				SetEffect(ref)
+				SetEffect(enemiesInRange[i])
 				if (currentDamage > 0):
 					enemiesInRange[i].DealTrueDamage(currentDamage, 0, Vector2.ZERO, 0, self)
 				damagedEnemies.push_back(enemiesInRange[i])
