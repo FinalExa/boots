@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqpavmterp5l2"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PassivePowerUp.gd" id="1_aadt6"]
+
+[node name="TimerPassiveLightning" type="Node2D"]
+script = ExtResource("1_aadt6")
+timeChangePercentage = 25.0
+powerUpName = "Timer Passive Lightning"
+powerUpDescription = "+25% duration to all lightning Power Ups"
+powerUpFaction = 3

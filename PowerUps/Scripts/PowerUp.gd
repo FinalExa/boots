@@ -34,10 +34,7 @@ func Register(player: PlayerCharacter):
 	self.global_rotation = playerRef.powerUpManager.global_rotation
 	self.powerUpManager = playerRef.powerUpManager
 	powerUpManager.AssignPowerUp(self)
-	for i in powerUpManager.powerUpPassiveDataBlocks.size():
-		if (powerUpManager.powerUpPassiveDataBlocks[i].powerUpFaction == powerUpFaction):
-			passiveDataID = i
-			break
+	passiveDataID = powerUpFaction
 
 func UnRegister(keepBanned: bool):
 	powerUpManager.RemovePowerUp(self, keepBanned)

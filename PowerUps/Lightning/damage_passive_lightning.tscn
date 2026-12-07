@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcmtdx5djtyit"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PassivePowerUp.gd" id="1_2hdwm"]
+
+[node name="DamagePassiveLightning" type="Node2D"]
+script = ExtResource("1_2hdwm")
+damageChangePercentage = 30.0
+powerUpName = "Damage Passive Lightning"
+powerUpDescription = "+30% damage to all lightning Power Ups"
+powerUpFaction = 3

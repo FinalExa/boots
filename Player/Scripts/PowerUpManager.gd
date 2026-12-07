@@ -152,19 +152,15 @@ func OnPlayerPassiveActivation():
 		onPlayerPassivePowerUp.OnPlayerPassiveActivated(playerSpeedThresholds.speedIndex)
 
 func AddPassiveData(passive: PassivePowerUp):
-	for i in powerUpPassiveDataBlocks.size():
-		if (powerUpPassiveDataBlocks[i].powerUpFaction == passive.powerUpFaction):
-			powerUpPassiveDataBlocks[i].damageBonus += passive.damageChangePercentage
-			powerUpPassiveDataBlocks[i].timeBonus += passive.timeChangePercentage
-			powerUpPassiveDataBlocks[i].sizeBonus += passive.sizeChangePercentage
-			if (passive.specialEffectAdd != ""): powerUpPassiveDataBlocks[i].specialObjects.push_back(passive.specialEffectAdd)
-		return
+	var i = passive.powerUpFaction
+	powerUpPassiveDataBlocks[i].damageBonus += passive.damageChangePercentage
+	powerUpPassiveDataBlocks[i].timeBonus += passive.timeChangePercentage
+	powerUpPassiveDataBlocks[i].sizeBonus += passive.sizeChangePercentage
+	if (passive.specialEffectAdd != ""): powerUpPassiveDataBlocks[i].specialObjects.push_back(passive.specialEffectAdd)
 
 func RemovePassiveData(passive: PassivePowerUp):
-	for i in powerUpPassiveDataBlocks.size():
-		if (powerUpPassiveDataBlocks[i].powerUpFaction == passive.powerUpFaction):
-			powerUpPassiveDataBlocks[i].damageBonus -= passive.damageChangePercentage
-			powerUpPassiveDataBlocks[i].timeBonus -= passive.timeChangePercentage
-			powerUpPassiveDataBlocks[i].sizeBonus -= passive.sizeChangePercentage
-			if (passive.specialEffectAdd != ""): powerUpPassiveDataBlocks[i].specialObjects.erase(passive.specialEffectAdd)
-		return
+	var i = passive.powerUpFaction
+	powerUpPassiveDataBlocks[i].damageBonus -= passive.damageChangePercentage
+	powerUpPassiveDataBlocks[i].timeBonus -= passive.timeChangePercentage
+	powerUpPassiveDataBlocks[i].sizeBonus -= passive.sizeChangePercentage
+	if (passive.specialEffectAdd != ""): powerUpPassiveDataBlocks[i].specialObjects.erase(passive.specialEffectAdd)
