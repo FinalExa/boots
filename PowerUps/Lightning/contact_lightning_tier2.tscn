@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://bc0xkql057bp5"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpContact.gd" id="1_bjhcq"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_6w4i3"]
+
+[node name="ContactLightningTier2" type="Node2D" node_paths=PackedStringArray("directSpawners1", "directSpawners2", "directSpawners3", "clashSpawners1", "clashSpawners2", "clashSpawners3")]
+script = ExtResource("1_bjhcq")
+directSpawners1 = [NodePath("DirectSpawner1")]
+directSpawners2 = [NodePath("DirectSpawner2")]
+directSpawners3 = [NodePath("DirectSpawner3")]
+clashSpawners1 = [NodePath("ClashSpawner1")]
+clashSpawners2 = [NodePath("ClashSpawner2")]
+clashSpawners3 = [NodePath("ClashSpawner3")]
+powerUpName = "Enhanced Contact Lightning"
+powerUpDescription = "Enemies hit by contact lightning become affected by a lightning cloud that periodically strikes them and enemies nearby."
+powerUpFaction = 3
+
+[node name="ClashSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_6w4i3")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_clash_1_t2.tscn"
+
+[node name="ClashSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_6w4i3")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_clash_2_t2.tscn"
+
+[node name="ClashSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_6w4i3")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_clash_3_t2.tscn"
+
+[node name="DirectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_6w4i3")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_direct_1_t2.tscn"
+
+[node name="DirectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_6w4i3")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_direct_2_t2.tscn"
+
+[node name="DirectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_6w4i3")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Contact/lightning_direct_3_t2.tscn"

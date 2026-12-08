@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://84lsc7r4trhp"
-path="res://.godot/imported/lightningcloud.png-fe2442e5ac79f3f6232a5c1600b93593.ctex"
+uid="uid://dejbb72vh4pgu"
+path="res://.godot/imported/lightning_strike_area.png-734662ab74fde876385f273d8c8662c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PowerUps/Lightning/Sprites/lightningcloud.png"
-dest_files=["res://.godot/imported/lightningcloud.png-fe2442e5ac79f3f6232a5c1600b93593.ctex"]
+source_file="res://PowerUps/Lightning/Sprites/lightning_strike_area.png"
+dest_files=["res://.godot/imported/lightning_strike_area.png-734662ab74fde876385f273d8c8662c1.ctex"]
 
 [params]
 

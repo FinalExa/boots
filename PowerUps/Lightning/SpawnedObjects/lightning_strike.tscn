@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c3qme2jsg3b25"]
 
 [ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/LightningStrike.gd" id="1_4j5qp"]
-[ext_resource type="Texture2D" uid="uid://84lsc7r4trhp" path="res://PowerUps/Lightning/Sprites/lightningcloud.png" id="2_v7u7d"]
+[ext_resource type="Texture2D" uid="uid://84lsc7r4trhp" path="res://PowerUps/Lightning/Sprites/lightning_cloud.png" id="2_tu7ej"]
 [ext_resource type="Texture2D" uid="uid://c0kgvnvkkaex0" path="res://PowerUps/Lightning/Sprites/lightning_strike.png" id="3_rca5s"]
 
 [node name="LightningStrike" type="Node2D" node_paths=PackedStringArray("lightningStrikeSprite")]
@@ -15,7 +15,7 @@ frequencyType = 1
 [node name="Cloud" type="Sprite2D" parent="."]
 z_index = 2
 position = Vector2(0, -128)
-texture = ExtResource("2_v7u7d")
+texture = ExtResource("2_tu7ej")
 
 [node name="LightningStrike" type="Sprite2D" parent="."]
 z_index = 1
