@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://1odhnrjkuin1"]
+
+[ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/Lightning.gd" id="1_n5yre"]
+
+[node name="LightningShoot3T2" type="Node2D"]
+script = ExtResource("1_n5yre")
+lightningDamage = 20.0
+powerUpFaction = 3
+hasEffect = true
+effect = "res://PowerUps/Lightning/SpawnedObjects/lightning_arc_beam.tscn"
+effectDamage = 150.0
+effectDuration = 0.1

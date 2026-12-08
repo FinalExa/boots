@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtbxgr3j65153"]
+
+[ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/LightningArc.gd" id="1_ebl7i"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_hrets"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ix4oa"]
+radius = 512.0
+
+[node name="LightningArcBeam" type="Area2D" node_paths=PackedStringArray("arcSpawner")]
+script = ExtResource("1_ebl7i")
+arcSpawner = NodePath("ArcBeamSpawner")
+baseArcs = 1
+effectName = "LightningArc"
+frequencyType = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ix4oa")
+
+[node name="ArcBeamSpawner" type="Node2D" parent="."]
+script = ExtResource("2_hrets")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/arc_beam_instance.tscn"
+
+[connection signal="body_entered" from="." to="." method="EnemyIn"]
+[connection signal="body_exited" from="." to="." method="EnemyOut"]

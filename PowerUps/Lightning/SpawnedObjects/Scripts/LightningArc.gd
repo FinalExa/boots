@@ -9,7 +9,6 @@ var arcCount: int
 func ExecuteEffect(_delta):
 	for i in enemiesInRange.size():
 		if (arcCount > 0):
-			enemiesInRange[i].DealTrueDamage(damage, 0, Vector2.ZERO, 0, self)
 			SpawnArc(enemiesInRange[i])
 			arcCount -= 1
 			continue
@@ -20,7 +19,7 @@ func SetArcCount(count: int):
 
 func SpawnArc(enemy: EnemyController):
 	var arc: ArcInstance = arcSpawner.SpawnObject()
-	arc.SetPoints(ref, enemy)
+	arc.SetPoints(ref, enemy, damage)
 
 func OrderByDistance():
 	for y in enemiesInRange.size():
