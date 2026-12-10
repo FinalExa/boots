@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8357l220qbtl"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpTrail.gd" id="1_7j7og"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_3f7ot"]
+
+[node name="TrailLightningTier2" type="Node2D" node_paths=PackedStringArray("trailSpawners1", "trailSpawners2", "trailSpawners3")]
+script = ExtResource("1_7j7og")
+trailSpawners1 = [NodePath("ObjectSpawner1")]
+trailSpawners2 = [NodePath("ObjectSpawner2")]
+trailSpawners3 = [NodePath("ObjectSpawner3")]
+trailInterval = 0.25
+powerUpName = "Enhanced Trail Lightning"
+powerUpDescription = "Leaves behind electric spheres that deal damage to enemies in them and chain lightning beams to nearby enemies."
+powerUpFaction = 3
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_3f7ot")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Trail/lightning_trail_1_t2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_3f7ot")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Trail/lightning_trail_2_t2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_3f7ot")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Trail/lightning_trail_3_t2.tscn"

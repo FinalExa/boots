@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://kwkdgii8fb3u"]
+[gd_scene load_steps=16 format=3 uid="uid://kwkdgii8fb3u"]
 
 [ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpContainer.gd" id="1_s6f1c"]
 [ext_resource type="PackedScene" uid="uid://cp80xx8vaxdw8" path="res://PowerUps/Lightning/contact_lightning.tscn" id="2_hgnu0"]
@@ -14,13 +14,14 @@
 [ext_resource type="PackedScene" uid="uid://bcmtdx5djtyit" path="res://PowerUps/Lightning/damage_passive_lightning.tscn" id="9_3umkh"]
 [ext_resource type="PackedScene" uid="uid://seaws3aqlqpo" path="res://PowerUps/Lightning/speed_charge_lightning.tscn" id="9_7xvf7"]
 [ext_resource type="PackedScene" uid="uid://bqpavmterp5l2" path="res://PowerUps/Lightning/timer_passive_lightning.tscn" id="10_x7obv"]
+[ext_resource type="PackedScene" uid="uid://c8357l220qbtl" path="res://PowerUps/Lightning/trail_lightning_tier2.tscn" id="11_l65ih"]
 
 [node name="Lightning" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
 script = ExtResource("1_s6f1c")
 powerUpFaction = 3
-powerUps = [NodePath("ContactLightning"), NodePath("ContactLightningTier2"), NodePath("ShootLightning"), NodePath("ShootLightningTier2"), NodePath("Ability1Lightning"), NodePath("Ability2Lightning"), NodePath("AuraLightning"), NodePath("OnPlayerPassiveLightning"), NodePath("AreaPassiveLightning"), NodePath("DamagePassiveLightning"), NodePath("TimerPassiveLightning"), NodePath("TrailLightning"), NodePath("SpeedChargeLightning")]
-bannedPowerUps = [NodePath("ShootLightningTier2"), NodePath("ContactLightningTier2")]
-forceAtStart = [NodePath("ContactLightningTier2")]
+powerUps = [NodePath("ContactLightning"), NodePath("ContactLightningTier2"), NodePath("ShootLightning"), NodePath("ShootLightningTier2"), NodePath("Ability1Lightning"), NodePath("Ability2Lightning"), NodePath("AuraLightning"), NodePath("OnPlayerPassiveLightning"), NodePath("TrailLightning"), NodePath("TrailLightningTier2"), NodePath("SpeedChargeLightning"), NodePath("DamagePassiveLightning"), NodePath("AreaPassiveLightning"), NodePath("TimerPassiveLightning")]
+bannedPowerUps = [NodePath("ShootLightningTier2"), NodePath("ContactLightningTier2"), NodePath("TrailLightningTier2")]
+forceAtStart = [NodePath("TrailLightningTier2")]
 
 [node name="ContactLightning" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("2_hgnu0")]
 nextPowerUp = NodePath("../ContactLightningTier2")
@@ -43,6 +44,8 @@ previousPowerUp = NodePath("../ShootLightning")
 [node name="OnPlayerPassiveLightning" parent="." instance=ExtResource("7_26axk")]
 
 [node name="TrailLightning" parent="." instance=ExtResource("8_iu6fy")]
+
+[node name="TrailLightningTier2" parent="." instance=ExtResource("11_l65ih")]
 
 [node name="SpeedChargeLightning" parent="." instance=ExtResource("9_7xvf7")]
 
