@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhrlqpelp02ek"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpAbility.gd" id="1_sep73"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_8kec2"]
+
+[node name="Ability1LightningTier2" type="Node2D" node_paths=PackedStringArray("abilitySpawners1", "abilitySpawners2", "abilitySpawners3")]
+script = ExtResource("1_sep73")
+abilitySpawners1 = [NodePath("ObjectSpawner1")]
+abilitySpawners2 = [NodePath("ObjectSpawner2")]
+abilitySpawners3 = [NodePath("ObjectSpawner3")]
+powerUpName = "Enhanced Ability 1 Lightning"
+powerUpDescription = "On cast, it creates a lightning area that deals damage over time and creates arc beams between enemies hit."
+powerUpFaction = 3
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_8kec2")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Ability1/lightning_ability1_1_t2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_8kec2")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Ability1/lightning_ability1_2_t2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_8kec2")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/Ability1/lightning_ability1_3_t2.tscn"

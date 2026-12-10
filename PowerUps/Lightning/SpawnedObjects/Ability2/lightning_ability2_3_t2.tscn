@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuc2abui77wge"]
+
+[ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/Lightning.gd" id="1_xiyl5"]
+[ext_resource type="Texture2D" uid="uid://bantlln0f5k5v" path="res://PowerUps/Lightning/Sprites/lightning_beam.png" id="2_u78jr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghyby"]
+size = Vector2(192, 1280)
+
+[node name="LightningAbility2_3T2" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
+script = ExtResource("1_xiyl5")
+lightningDamageOverTime = 80.0
+duration = 3.0
+collisionShape = NodePath("CollisionShape2D")
+sprite = NodePath("Sprite2D")
+powerUpFaction = 3
+hasEffect = true
+effect = "res://PowerUps/Lightning/SpawnedObjects/lightning_arc_beam.tscn"
+effectDamage = 80.0
+effectDuration = 0.1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -512)
+shape = SubResource("RectangleShape2D_ghyby")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(0, -512)
+scale = Vector2(3, 1)
+texture = ExtResource("2_u78jr")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 1280)
+
+[connection signal="body_entered" from="." to="." method="ObjectInArea"]
+[connection signal="body_exited" from="." to="." method="ObjectOutOfArea"]

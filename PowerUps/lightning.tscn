@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://kwkdgii8fb3u"]
+[gd_scene load_steps=21 format=3 uid="uid://kwkdgii8fb3u"]
 
 [ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpContainer.gd" id="1_s6f1c"]
 [ext_resource type="PackedScene" uid="uid://cp80xx8vaxdw8" path="res://PowerUps/Lightning/contact_lightning.tscn" id="2_hgnu0"]
@@ -9,7 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://bxtp1akm3bu35" path="res://PowerUps/Lightning/ability2_lightning.tscn" id="5_opscr"]
 [ext_resource type="PackedScene" uid="uid://d1qusmcwc38wm" path="res://PowerUps/Lightning/aura_lightning.tscn" id="6_dlco7"]
 [ext_resource type="PackedScene" uid="uid://bce46eoqyycgb" path="res://PowerUps/Lightning/on_player_passive_lightning.tscn" id="7_26axk"]
+[ext_resource type="PackedScene" uid="uid://dhrlqpelp02ek" path="res://PowerUps/Lightning/ability1_lightning_tier2.tscn" id="7_gfvb1"]
 [ext_resource type="PackedScene" uid="uid://bisd5ajxv1l5s" path="res://PowerUps/Lightning/trail_lightning.tscn" id="8_iu6fy"]
+[ext_resource type="PackedScene" uid="uid://bukbb1jy8fqgv" path="res://PowerUps/Lightning/ability2_lightning_tier2.tscn" id="8_qc50g"]
 [ext_resource type="PackedScene" uid="uid://lrmwhfvacfqh" path="res://PowerUps/Lightning/area_passive_lightning.tscn" id="8_yo7ng"]
 [ext_resource type="PackedScene" uid="uid://bcmtdx5djtyit" path="res://PowerUps/Lightning/damage_passive_lightning.tscn" id="9_3umkh"]
 [ext_resource type="PackedScene" uid="uid://seaws3aqlqpo" path="res://PowerUps/Lightning/speed_charge_lightning.tscn" id="9_7xvf7"]
@@ -19,12 +21,11 @@
 [ext_resource type="PackedScene" uid="uid://c8357l220qbtl" path="res://PowerUps/Lightning/trail_lightning_tier2.tscn" id="11_l65ih"]
 [ext_resource type="PackedScene" uid="uid://cxmkedda8llnc" path="res://PowerUps/Lightning/speed_charge_lightning_tier2.tscn" id="13_soyux"]
 
-[node name="Lightning" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps", "forceAtStart")]
+[node name="Lightning" type="Node2D" node_paths=PackedStringArray("powerUps", "bannedPowerUps")]
 script = ExtResource("1_s6f1c")
 powerUpFaction = 3
-powerUps = [NodePath("ContactLightning"), NodePath("ContactLightningTier2"), NodePath("ShootLightning"), NodePath("ShootLightningTier2"), NodePath("Ability1Lightning"), NodePath("Ability2Lightning"), NodePath("AuraLightning"), NodePath("AuraLightningTier2"), NodePath("OnPlayerPassiveLightning"), NodePath("OnPlayerPassiveLightningTier2"), NodePath("TrailLightning"), NodePath("TrailLightningTier2"), NodePath("SpeedChargeLightning"), NodePath("SpeedChargeLightning2"), NodePath("DamagePassiveLightning"), NodePath("AreaPassiveLightning"), NodePath("TimerPassiveLightning")]
-bannedPowerUps = [NodePath("ShootLightningTier2"), NodePath("ContactLightningTier2"), NodePath("TrailLightningTier2"), NodePath("SpeedChargeLightning2"), NodePath("OnPlayerPassiveLightningTier2"), NodePath("AuraLightningTier2")]
-forceAtStart = [NodePath("AuraLightningTier2")]
+powerUps = [NodePath("ContactLightning"), NodePath("ContactLightningTier2"), NodePath("ShootLightning"), NodePath("ShootLightningTier2"), NodePath("Ability1Lightning"), NodePath("Ability1LightningTier2"), NodePath("Ability2Lightning"), NodePath("Ability2LightningTier2"), NodePath("AuraLightning"), NodePath("AuraLightningTier2"), NodePath("OnPlayerPassiveLightning"), NodePath("OnPlayerPassiveLightningTier2"), NodePath("TrailLightning"), NodePath("TrailLightningTier2"), NodePath("SpeedChargeLightning"), NodePath("SpeedChargeLightning2"), NodePath("DamagePassiveLightning"), NodePath("AreaPassiveLightning"), NodePath("TimerPassiveLightning")]
+bannedPowerUps = [NodePath("ShootLightningTier2"), NodePath("ContactLightningTier2"), NodePath("TrailLightningTier2"), NodePath("SpeedChargeLightning2"), NodePath("OnPlayerPassiveLightningTier2"), NodePath("AuraLightningTier2"), NodePath("Ability2LightningTier2"), NodePath("Ability1LightningTier2")]
 
 [node name="ContactLightning" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("2_hgnu0")]
 nextPowerUp = NodePath("../ContactLightningTier2")
@@ -38,9 +39,15 @@ nextPowerUp = NodePath("../ShootLightningTier2")
 [node name="ShootLightningTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("4_5pw20")]
 previousPowerUp = NodePath("../ShootLightning")
 
-[node name="Ability1Lightning" parent="." instance=ExtResource("4_6w5d2")]
+[node name="Ability1Lightning" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("4_6w5d2")]
+nextPowerUp = NodePath("../Ability1LightningTier2")
+
+[node name="Ability1LightningTier2" parent="." node_paths=PackedStringArray("previousPowerUp") instance=ExtResource("7_gfvb1")]
+previousPowerUp = NodePath("../Ability1Lightning")
 
 [node name="Ability2Lightning" parent="." instance=ExtResource("5_opscr")]
+
+[node name="Ability2LightningTier2" parent="." instance=ExtResource("8_qc50g")]
 
 [node name="AuraLightning" parent="." node_paths=PackedStringArray("nextPowerUp") instance=ExtResource("6_dlco7")]
 nextPowerUp = NodePath("../AuraLightningTier2")
