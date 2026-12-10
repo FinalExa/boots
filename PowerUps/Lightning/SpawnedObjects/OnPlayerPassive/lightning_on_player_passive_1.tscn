@@ -1,66 +1,25 @@
-[gd_scene load_steps=4 format=3 uid="uid://dgu4ese0u3j2b"]
+[gd_scene load_steps=3 format=3 uid="uid://dgu4ese0u3j2b"]
 
 [ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/Lightning.gd" id="1_ib3f5"]
-[ext_resource type="Texture2D" uid="uid://bantlln0f5k5v" path="res://PowerUps/Lightning/Sprites/lightning_beam.png" id="2_jtpi8"]
-[ext_resource type="Texture2D" uid="uid://bvnw8qdb8n0as" path="res://PowerUps/Lightning/Sprites/lightning_area.png" id="2_yhjam"]
+[ext_resource type="Texture2D" uid="uid://bjqvewj2upfkx" path="res://PowerUps/Lightning/Sprites/lightning_star.png" id="2_hqgp0"]
 
-[node name="LightningOnPlayerPassive1" type="Area2D" node_paths=PackedStringArray("collisionPolygon", "sprite", "sprites")]
+[node name="LightningOnPlayerPassive1" type="Area2D" node_paths=PackedStringArray("collisionPolygon", "sprite")]
 script = ExtResource("1_ib3f5")
 lightningDamageOverTime = 10.0
 duration = 10.0
 collisionPolygon = NodePath("CollisionPolygon2D")
-sprite = NodePath("Sprite2D1")
-sprites = [NodePath("Sprite2D"), NodePath("Sprite2D1"), NodePath("Sprite2D2"), NodePath("Sprite2D3"), NodePath("Sprite2D4"), NodePath("Sprite2D5")]
+sprite = NodePath("Sprite2D")
 powerUpFaction = 3
 spin = true
 spinSpeed = 10.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 position = Vector2(0, -256)
-polygon = PackedVector2Array(-32, 64, -32, -192, 32, -192, 32, 64, 112, 96, 160, 144, 392, 40, 424, 104, 192, 208, 192, 280, 168, 352, 136, 400, 264, 624, 200, 656, 72, 440, 0, 448, -72, 440, -200, 656, -264, 624, -136, 400, -168, 352, -192, 280, -192, 208, -424, 104, -392, 40, -160, 144, -112, 96)
+polygon = PackedVector2Array(-32, 64, -32, -192, 32, -192, 32, 64, 112, 96, 160, 144, 392, 40, 424, 104, 192, 208, 192, 280, 168, 352, 352, 544, 288, 608, 104, 424, 64, 448, 0, 448, -64, 448, -104, 424, -288, 608, -352, 544, -168, 352, -192, 280, -192, 208, -424, 104, -392, 40, -160, 144, -112, 96)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(3, 3)
-texture = ExtResource("2_yhjam")
-
-[node name="Sprite2D1" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(0, -320)
-texture = ExtResource("2_jtpi8")
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 256)
-
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(288, -128)
-rotation = 1.13446
-texture = ExtResource("2_jtpi8")
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 256)
-
-[node name="Sprite2D3" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(-288, -128)
-rotation = -1.13446
-texture = ExtResource("2_jtpi8")
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 256)
-
-[node name="Sprite2D4" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(-168, 272)
-rotation = 0.523599
-texture = ExtResource("2_jtpi8")
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 256)
-
-[node name="Sprite2D5" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(168, 272)
-rotation = -0.523599
-texture = ExtResource("2_jtpi8")
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 256)
+position = Vector2(0, -60)
+texture = ExtResource("2_hqgp0")
 
 [connection signal="body_entered" from="." to="." method="ObjectInArea"]
 [connection signal="body_exited" from="." to="." method="ObjectOutOfArea"]
