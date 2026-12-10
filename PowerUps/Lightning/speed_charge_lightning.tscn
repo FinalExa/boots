@@ -5,8 +5,8 @@
 
 [node name="SpeedChargeLightning" type="Node2D" node_paths=PackedStringArray("speedChargeSpawners1", "speedChargeSpawners2", "speedChargeSpawners3")]
 script = ExtResource("1_w54lc")
-speedChargeMaxValue = 10000.0
-speedChargeMaxStacks = 2
+speedChargeMaxValue = 6000.0
+speedChargeMaxStacks = 1
 speedChargeSpawners1 = [NodePath("ObjectSpawner1")]
 speedChargeSpawners2 = [NodePath("ObjectSpawner2")]
 speedChargeSpawners3 = [NodePath("ObjectSpawner3")]

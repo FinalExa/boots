@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqmxy1fqyqoqe"]
+
+[ext_resource type="Script" path="res://PowerUps/Lightning/SpawnedObjects/Scripts/Lightning.gd" id="1_vvai2"]
+[ext_resource type="Texture2D" uid="uid://bvnw8qdb8n0as" path="res://PowerUps/Lightning/Sprites/lightning_area.png" id="2_meofa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kkhn3"]
+radius = 256.0
+
+[node name="LightningSpeedCharge1T2" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
+script = ExtResource("1_vvai2")
+lightningDamage = 30.0
+duration = 1.0
+collisionShape = NodePath("CollisionShape2D")
+sprite = NodePath("Sprite2D")
+powerUpFaction = 3
+hasEffect = true
+effect = "res://PowerUps/Lightning/SpawnedObjects/lightning_strike_area.tscn"
+effectDamage = 25.0
+effectDuration = 2.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kkhn3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-7.62939e-06, -7.62939e-06)
+scale = Vector2(4, 4)
+texture = ExtResource("2_meofa")
+region_rect = Rect2(0, 0, 128, 128)
+
+[connection signal="body_entered" from="." to="." method="ObjectInArea"]
+[connection signal="body_exited" from="." to="." method="ObjectOutOfArea"]

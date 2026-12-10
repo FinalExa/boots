@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://fck13mokgqir"]
+
+[ext_resource type="Script" path="res://PowerUps/Scripts/PowerUpTypes/PowerUpOnPlayerPassive.gd" id="1_wdy4m"]
+[ext_resource type="Script" path="res://Spawners/Scripts/ObjectSpawner.gd" id="2_prf2l"]
+
+[node name="OnPlayerPassiveLightningTier2" type="Node2D" node_paths=PackedStringArray("onPlayerPassiveSpawners1", "onPlayerPassiveSpawners2", "onPlayerPassiveSpawners3")]
+script = ExtResource("1_wdy4m")
+onPlayerPassiveSpawners1 = [NodePath("ObjectSpawner1")]
+onPlayerPassiveSpawners2 = [NodePath("ObjectSpawner2")]
+onPlayerPassiveSpawners3 = [NodePath("ObjectSpawner3")]
+powerUpName = "Enhanced On Player Passive Lightning"
+powerUpDescription = "When the player passive effect activates, 5 spinning beams of lightning generate around you, the damage is increased greatly."
+powerUpFaction = 3
+
+[node name="ObjectSpawner1" type="Node2D" parent="."]
+script = ExtResource("2_prf2l")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/OnPlayerPassive/lightning_on_player_passive_1_t2.tscn"
+
+[node name="ObjectSpawner2" type="Node2D" parent="."]
+script = ExtResource("2_prf2l")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/OnPlayerPassive/lightning_on_player_passive_2_t2.tscn"
+
+[node name="ObjectSpawner3" type="Node2D" parent="."]
+script = ExtResource("2_prf2l")
+objectPath = "res://PowerUps/Lightning/SpawnedObjects/OnPlayerPassive/lightning_on_player_passive_3_t2.tscn"

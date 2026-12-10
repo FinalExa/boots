@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bvnw8qdb8n0as" path="res://PowerUps/Lightning/Sprites/lightning_area.png" id="2_xm8rs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kkhn3"]
-radius = 64.4981
+radius = 96.0
 
 [node name="LightningTrail1T2" type="Area2D" node_paths=PackedStringArray("collisionShape", "sprite")]
 script = ExtResource("1_ctgt0")
@@ -23,7 +23,8 @@ shape = SubResource("CircleShape2D_kkhn3")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
-position = Vector2(1.52588e-05, 1.52588e-05)
+position = Vector2(5.72205e-06, 5.72205e-06)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_xm8rs")
 region_rect = Rect2(0, 0, 128, 128)
 
